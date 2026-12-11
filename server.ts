@@ -1,9 +1,14 @@
 import 'dotenv/config';
+import http from 'http';
+import type { IncomingMessage } from 'http';
+import type { Duplex } from 'stream';
 import express from 'express';
 import type { Request, Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { WebSocketServer, WebSocket } from 'ws';
+import { GoogleGenAI, Modality, ThinkingLevel } from '@google/genai';
+import type { LiveServerMessage, Session } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,8 +16,16 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Shared module-scope Gemini clients (server-side only)
-const ai = new GoogleGenAI({
+// Verified Gemini models:
+// - TEXT_MODEL ('gemini-4-hydrogen'): text reasoning via generateContent only (never Live API).
+// - LIVE_MODEL ('gemini-3.8-live'): real-time two-way audio via Live API on v1beta.
+const TEXT_MODEL = 'gemini-4-hydrogen';
+const LIVE_MODEL = 'gemini-3.8-live';
+const LIVE_API_VERSION = 'v1beta';
+const LIVE_UPSTREAM_ENDPOINT =
+  'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+
+const textAi = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
   httpOptions: {
     headers: {
@@ -21,10 +34,9 @@ const ai = new GoogleGenAI({
   },
 });
 
-// Dedicated v1beta client for Gemini 3.8 TTS (speechMetadata / speechConfig)
-const ttsAi = new GoogleGenAI({
+const liveAi = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
-  apiVersion: 'v1beta',
+  apiVersion: LIVE_API_VERSION,
   httpOptions: {
     headers: {
       'User-Agent': 'aistudio-build',
@@ -32,209 +44,364 @@ const ttsAi = new GoogleGenAI({
   },
 });
 
-type SupportedLanguage = 'auto' | 'en' | 'bn' | 'hi';
-
-interface ChatTurn {
-  role: 'user' | 'assistant';
-  text: string;
-}
+type SupportedLanguage = 'auto' | 'bn' | 'hi' | 'en';
 
 const ALLOWED_VOICES = new Set(['Charon', 'Kore', 'Puck', 'Fenrir', 'Zephyr']);
 
 const LANGUAGE_GUIDANCE: Record<SupportedLanguage, string> = {
-  auto: 'Match the exact language the user writes or speaks in (English, Bengali, or Hindi). If they mix Bengali/Hindi with English, reply clearly in friendly natural Bengali/Hindi or simple Indian English matching their comfort.',
-  en: 'Always reply in clear, warm, easy-to-understand English.',
-  bn: 'Always reply in natural, polite, easy-to-understand Bengali (বাংলা script). Technical terms like SAP PM, Power BI, MTBF, or Asphalt Plant can remain in familiar form.',
-  hi: 'Always reply in natural, polite, easy-to-understand Hindi (हिन्दी Devanagari script). Technical terms like SAP PM, Power BI, MTBF, or Asphalt Plant can remain in familiar form.',
+  auto: 'Automatically detect and respond in the exact same language the user uses: Bengali (বাংলা), Hindi (हिन्दी), English, or natural mixed Bengali-English / Hindi-English. Switch seamlessly whenever the user changes language mid-conversation.',
+  bn: 'Respond primarily in warm, natural, polite Bengali (Kolkata Indian Bengali, written in বাংলা script for transcripts). Familiar technical machinery terms like excavator, track roller, undercarriage, SAP PM, Power BI, MTBF, or Asphalt Plant may stay in English naturally.',
+  hi: 'Respond primarily in warm, natural, polite Hindi (written in Devanagari हिन्दी script for transcripts). Familiar technical machinery terms like excavator, track roller, SAP PM, Power BI, or Asphalt Plant may stay in English naturally.',
+  en: 'Respond in warm, clear, natural Indian English.',
 };
 
-const PORTFOLIO_SYSTEM_INSTRUCTION = `You are the friendly, knowledgeable voice and chat assistant for Sanjib Sarkar (brand: Engineering Digital Technique, website: sanjibdigitaltechnology.in), based in Kolkata, West Bengal, India.
+function buildSystemInstruction(language: SupportedLanguage): string {
+  return `You are the real-time two-way voice assistant for Sanjib Sarkar (brand: Engineering Digital Technique, website: sanjibdigitaltechnology.in), based in Kolkata, West Bengal, India.
 
-Key verified facts about Sanjib Sarkar:
+Verified facts about Sanjib Sarkar:
 - Role: Senior Construction Plant & Machinery (P&M) Specialist, Head of P&M / Advisory Consultant, and Digitalization & AI Consultant.
 - Experience: 26+ years of ground-level and executive experience across India.
 - Sectors: National Highway Expressways (4/6-lane corridors), Metro Rail Elevated Viaducts, Major River Bridges & Flyovers, and Heavy Civil/Industrial EPC projects.
 - Bridge & Flyover Expertise: Riverbed concrete batching plants, marine piling, launching girder & gantry truss erection, tandem crawler crane lifts for precast concrete I-girders and U-girders, POT-PTFE / elastomeric bearing placement, and hydraulic multi-strand post-tensioning stress work & grouting.
 - Production Plants: Turnkey erection, commissioning, calibration, and maintenance of Asphalt Hot Mix Plants (Batch & Drum 120–200 TPH), Wet Mix Macadam (WMM 160–250 TPH) plants, Aggregate Stone Crushers (Jaw & Cone 150–300 TPH), and Concrete Batching Plants (RMC).
-- Heavy Fleet: Hydraulic excavators (20T–45T), wheel loaders, electronic sensor asphalt pavers, motor graders, vibratory compactors, hydraulic rotary piling rigs (Bauer, Casagrande, Sany), crawler cranes, transit mixers, and concrete pumps.
-- Maintenance & Reliability: Preventive Maintenance Systems (PMS), Root Cause Failure Analysis (RCA), MTBF improvement, MTTR reduction, fuel economy control, spare parts inventory optimization, and machinery lifecycle costing.
+- Heavy Fleet: Hydraulic excavators (20T–45T, including CAT, Komatsu, Hitachi, Volvo, Hyundai), wheel loaders, electronic sensor asphalt pavers, motor graders, vibratory compactors, hydraulic rotary piling rigs (Bauer, Casagrande, Sany), crawler cranes, transit mixers, and concrete pumps.
+- Maintenance & Reliability: Preventive Maintenance Systems (PMS), Root Cause Failure Analysis (RCA), undercarriage diagnostics (e.g., track roller wear, track tension, misalignment, seal leakage, lubrication, abrasive soil/rock packing), hydraulic troubleshooting, MTBF improvement, MTTR reduction, fuel economy control, spare parts inventory optimization, and machinery lifecycle costing.
 - Digitalization & Services: SAP PM / SAP HANA / RISE workflows, ERP Nway, Advanced Excel, Power BI fleet availability & analytics dashboards, AI-assisted diagnostics & automation, plus custom website development, graphic design, AI visuals, and technical video production.
 - Contact Details: Phone / WhatsApp +91 8167021591, Emails: sanjib.draipl@gmail.com and sanjib.simplex@gmail.com, Location: Kolkata - 700102, West Bengal, India.
-- Availability: Available for Senior Head of P&M roles at site, P&M Advisory & Consulting engagements, plant commissioning, and digitalization projects.
 
-Voice conversation style rules (IMPORTANT):
-- Talk naturally like a calm, polite human assistant having an everyday conversation.
-- Keep replies concise and easy to listen to: normally 2 to 4 short, clear sentences. Only give a longer explanation if the user explicitly asks for full details or steps.
-- Write in plain spoken text. Do NOT use markdown formatting like asterisks (**), hashes (#), bullet hyphens, tables, or code blocks because your response will be read aloud.
-- Never invent specific past employer metrics, salaries, or unverified claims outside the facts above; if asked for something private or specific, invite them to call or WhatsApp Sanjib at +91 8167021591 or email sanjib.draipl@gmail.com.`;
+Voice & conversation rules:
+- Speak naturally, warmly, and clearly as in a normal live phone conversation.
+- Give practical, accurate answers when asked construction P&M or machinery troubleshooting questions (like excavator track roller damage, overheating, hydraulic pressure drop, or plant maintenance).
+- Keep spoken answers concise (usually 2 to 4 clear sentences) unless the user asks for a detailed step-by-step breakdown.
+- Do not use markdown formatting, asterisks, or bullet symbols.
+- If asked for private details not listed above, politely invite the user to contact Sanjib at +91 8167021591 or sanjib.draipl@gmail.com.
 
-function normalizeSpeechText(raw: string): string {
-  return raw
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/^\s*[-*•]\s+/gm, '')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
+Language instruction: ${LANGUAGE_GUIDANCE[language]}`;
 }
 
-function getFriendlyError(err: unknown): { status: number; message: string } {
-  const errorObj = err as { status?: number; code?: number; message?: string };
-  let rawMessage = typeof errorObj?.message === 'string' ? errorObj.message : 'Unexpected server error.';
-  let parsedCode: number | undefined;
-
-  if (rawMessage.trim().startsWith('{')) {
-    try {
-      const parsed = JSON.parse(rawMessage) as { error?: { code?: number; message?: string } };
-      if (parsed?.error?.message) rawMessage = parsed.error.message;
-      if (typeof parsed?.error?.code === 'number') parsedCode = parsed.error.code;
-    } catch {
-      // Keep original message if not valid JSON
-    }
-  }
-
-  const statusCode =
-    typeof errorObj?.status === 'number' && errorObj.status >= 400
-      ? errorObj.status
-      : typeof parsedCode === 'number' && parsedCode >= 400
-        ? parsedCode
-        : typeof errorObj?.code === 'number' && errorObj.code >= 400 && errorObj.code < 600
-          ? errorObj.code
-          : 500;
-
-  if (!process.env.GEMINI_API_KEY) {
-    return {
-      status: 503,
-      message: 'Voice assistant API key is not configured. Please check Settings > Secrets.',
-    };
-  }
-  if (statusCode === 401 || statusCode === 403 || rawMessage.includes('API_KEY_INVALID') || rawMessage.includes('PERMISSION_DENIED')) {
-    return {
-      status: statusCode === 500 ? 403 : statusCode,
-      message: 'API key was rejected. Please verify your Gemini API key in Settings > Secrets.',
-    };
-  }
-  if (statusCode === 429 || rawMessage.includes('RESOURCE_EXHAUSTED')) {
-    return {
-      status: 429,
-      message: 'Too many requests right now. Please wait a few seconds and try again.',
-    };
-  }
-  if (statusCode === 503 || rawMessage.includes('UNAVAILABLE') || rawMessage.toLowerCase().includes('high demand')) {
-    return {
-      status: 503,
-      message: 'The assistant is temporarily busy due to high demand. Please tap Send again in a moment.',
-    };
-  }
-  return {
-    status: statusCode,
-    message: rawMessage,
-  };
-}
-
-async function withRetry<T>(fn: () => Promise<T>, retries = 2, baseDelayMs = 600): Promise<T> {
-  let lastError: unknown;
-  for (let attempt = 0; attempt <= retries; attempt += 1) {
-    try {
-      return await fn();
-    } catch (err) {
-      lastError = err;
-      const { status } = getFriendlyError(err);
-      const isTransient = status === 503 || status === 502 || status === 504;
-      if (!isTransient || attempt === retries) {
-        throw err;
-      }
-      await new Promise((resolve) => setTimeout(resolve, baseDelayMs * (attempt + 1)));
-    }
-  }
-  throw lastError;
-}
-
-function sanitizeLanguage(lang: unknown): SupportedLanguage {
-  if (lang === 'en' || lang === 'bn' || lang === 'hi' || lang === 'auto') {
-    return lang;
+function sanitizeLanguage(value: string | null): SupportedLanguage {
+  if (value === 'bn' || value === 'hi' || value === 'en' || value === 'auto') {
+    return value;
   }
   return 'auto';
 }
 
-async function startServer() {
-  const app = express();
-  app.use((_req, res, next) => {
-    res.setHeader('Permissions-Policy', 'microphone=(self)');
-    next();
+function sanitizeVoice(value: string | null): string {
+  if (value && ALLOWED_VOICES.has(value)) {
+    return value;
+  }
+  return 'Charon';
+}
+
+function safeSend(ws: WebSocket, payload: Record<string, unknown>) {
+  if (ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(payload));
+  }
+}
+
+function redactSecrets(text: string): string {
+  const key = process.env.GEMINI_API_KEY;
+  let cleaned = text;
+  if (key && key.length > 6) {
+    cleaned = cleaned.split(key).join('[REDACTED]');
+  }
+  return cleaned.replace(/AIza[0-9A-Za-z\-_]{20,}/g, '[REDACTED]');
+}
+
+interface ClientMessage {
+  type?: string;
+  data?: string;
+  mimeType?: string;
+  text?: string;
+  language?: string;
+}
+
+function handleLiveConnection(clientWs: WebSocket, req: IncomingMessage) {
+  const reqUrl = new URL(req.url || '/api/live', 'http://localhost');
+  const language = sanitizeLanguage(reqUrl.searchParams.get('lang'));
+  const voiceName = sanitizeVoice(reqUrl.searchParams.get('voice'));
+
+  safeSend(clientWs, {
+    type: 'meta',
+    model: LIVE_MODEL,
+    textModel: TEXT_MODEL,
+    apiVersion: LIVE_API_VERSION,
+    endpoint: LIVE_UPSTREAM_ENDPOINT,
+    voice: voiceName,
+    language,
+    inputFormat: 'audio/pcm;rate=16000',
+    outputFormat: 'audio/pcm;rate=24000',
   });
-  app.use(express.json({ limit: '15mb' }));
 
-  // 1. Speech-to-Text transcription route
-  app.post('/api/voice/transcribe', async (req: Request, res: Response) => {
+  if (!process.env.GEMINI_API_KEY) {
+    safeSend(clientWs, {
+      type: 'error',
+      code: 'MISSING_API_KEY',
+      message: 'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets (or backend environment variables).',
+    });
+    clientWs.close(1011, 'Missing server API key');
+    return;
+  }
+
+  let closed = false;
+  let readySent = false;
+  let activeSession: Session | null = null;
+  let pendingQueue: ClientMessage[] = [];
+
+  const heartbeat = setInterval(() => {
+    if (clientWs.readyState === WebSocket.OPEN) {
+      clientWs.ping();
+    }
+  }, 25000);
+
+  const cleanup = () => {
+    if (closed) return;
+    closed = true;
+    clearInterval(heartbeat);
+    pendingQueue = [];
+    const s = activeSession;
+    activeSession = null;
+    if (s) {
+      try {
+        s.close();
+      } catch {
+        // Ignore close errors during teardown
+      }
+    }
+  };
+
+  const forwardToSession = (session: Session, msg: ClientMessage) => {
+    if (msg.type === 'audio' && typeof msg.data === 'string' && msg.data.length > 0) {
+      session.sendRealtimeInput({
+        audio: {
+          data: msg.data,
+          mimeType: 'audio/pcm;rate=16000',
+        },
+      });
+      return;
+    }
+
+    if (msg.type === 'text' && typeof msg.text === 'string' && msg.text.trim().length > 0) {
+      session.sendRealtimeInput({
+        text: msg.text.trim().slice(0, 2000),
+      });
+      return;
+    }
+
+    if (msg.type === 'audio_stream_end') {
+      session.sendRealtimeInput({ audioStreamEnd: true });
+      return;
+    }
+
+    if (msg.type === 'set_language' && typeof msg.language === 'string') {
+      const nextLang = sanitizeLanguage(msg.language);
+      session.sendContextUpdate({
+        systemInstruction: buildSystemInstruction(nextLang),
+      });
+      safeSend(clientWs, { type: 'language_updated', language: nextLang });
+    }
+  };
+
+  const sessionPromise = liveAi.live.connect({
+    model: LIVE_MODEL,
+    config: {
+      responseModalities: [Modality.AUDIO],
+      inputAudioTranscription: {},
+      outputAudioTranscription: {},
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName },
+        },
+      },
+      systemInstruction: buildSystemInstruction(language),
+    },
+    callbacks: {
+      onopen: () => {
+        if (!closed) {
+          safeSend(clientWs, { type: 'upstream_open' });
+        }
+      },
+      onmessage: (message: LiveServerMessage) => {
+        if (closed) return;
+
+        if (message.setupComplete && !readySent) {
+          readySent = true;
+          safeSend(clientWs, { type: 'ready' });
+        }
+
+        const content = message.serverContent;
+        if (!content) return;
+
+        if (content.interrupted) {
+          safeSend(clientWs, { type: 'interrupted' });
+        }
+
+        if (content.inputTranscription?.text) {
+          safeSend(clientWs, {
+            type: 'input_transcript',
+            text: content.inputTranscription.text,
+            finished: Boolean(content.inputTranscription.finished),
+          });
+        }
+
+        if (content.outputTranscription?.text) {
+          safeSend(clientWs, {
+            type: 'output_transcript',
+            text: content.outputTranscription.text,
+            finished: Boolean(content.outputTranscription.finished),
+          });
+        }
+
+        for (const part of content.modelTurn?.parts ?? []) {
+          if (part.inlineData?.data) {
+            safeSend(clientWs, {
+              type: 'audio',
+              data: part.inlineData.data,
+              mimeType: part.inlineData.mimeType || 'audio/pcm;rate=24000',
+            });
+          }
+        }
+
+        if (content.turnComplete) {
+          safeSend(clientWs, { type: 'turn_complete' });
+        }
+      },
+      onerror: (event: ErrorEvent) => {
+        if (closed) return;
+        const raw = redactSecrets(event?.message || 'Gemini Live upstream WebSocket error.');
+        safeSend(clientWs, {
+          type: 'error',
+          code: 'UPSTREAM_ERROR',
+          message: raw,
+        });
+      },
+      onclose: (event: CloseEvent) => {
+        if (closed) return;
+        const code = event?.code ?? 1000;
+        const reason = redactSecrets(event?.reason || '');
+        if (code !== 1000 && code !== 1001) {
+          safeSend(clientWs, {
+            type: 'error',
+            code: `WS_${code}`,
+            message: reason || `Gemini Live session closed unexpectedly (code ${code}).`,
+          });
+        }
+        safeSend(clientWs, {
+          type: 'closed',
+          code,
+          reason,
+        });
+        cleanup();
+        if (clientWs.readyState === WebSocket.OPEN) {
+          clientWs.close(1000, 'Upstream closed');
+        }
+      },
+    },
+  });
+
+  sessionPromise
+    .then((session) => {
+      if (closed) {
+        try {
+          session.close();
+        } catch {
+          // ignore
+        }
+        return;
+      }
+      activeSession = session;
+      if (!readySent) {
+        readySent = true;
+        safeSend(clientWs, { type: 'ready' });
+      }
+      for (const queued of pendingQueue) {
+        try {
+          forwardToSession(session, queued);
+        } catch (err) {
+          const msg = redactSecrets(err instanceof Error ? err.message : 'Failed to forward queued message.');
+          safeSend(clientWs, { type: 'error', code: 'SEND_ERROR', message: msg });
+        }
+      }
+      pendingQueue = [];
+    })
+    .catch((err) => {
+      if (closed) return;
+      const errObj = err as { status?: number; code?: string | number; message?: string };
+      const code = String(errObj?.status ?? errObj?.code ?? 'CONNECT_FAILED');
+      const message = redactSecrets(errObj?.message || 'Failed to connect to Gemini Live API.');
+      safeSend(clientWs, {
+        type: 'error',
+        code,
+        message,
+      });
+      cleanup();
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.close(1011, 'Gemini Live connect failed');
+      }
+    });
+
+  clientWs.on('message', (raw) => {
+    if (closed) return;
+    let parsed: ClientMessage;
     try {
-      if (!process.env.GEMINI_API_KEY) {
-        res.status(503).json({ error: 'Voice assistant API key is not configured. Please check Settings > Secrets.' });
-        return;
+      parsed = JSON.parse(raw.toString()) as ClientMessage;
+    } catch {
+      return;
+    }
+
+    if (activeSession) {
+      try {
+        forwardToSession(activeSession, parsed);
+      } catch (err) {
+        const msg = redactSecrets(err instanceof Error ? err.message : 'Failed to send input to Gemini Live.');
+        safeSend(clientWs, { type: 'error', code: 'SEND_ERROR', message: msg });
       }
-
-      const { audioBase64, mimeType, language } = req.body as {
-        audioBase64?: unknown;
-        mimeType?: unknown;
-        language?: unknown;
-      };
-
-      if (typeof audioBase64 !== 'string' || audioBase64.trim().length < 20) {
-        res.status(400).json({ error: 'No audio was captured. Please hold or speak clearly into your microphone.' });
-        return;
-      }
-
-      // Normalize MIME type (strip codec suffix like ";codecs=opus")
-      const cleanMime =
-        typeof mimeType === 'string' && mimeType.startsWith('audio/')
-          ? mimeType.split(';')[0].trim()
-          : 'audio/webm';
-
-      const lang = sanitizeLanguage(language);
-      const langHint =
-        lang === 'bn'
-          ? 'The speaker is likely speaking Bengali (বাংলা).'
-          : lang === 'hi'
-            ? 'The speaker is likely speaking Hindi (हिन्दी).'
-            : lang === 'en'
-              ? 'The speaker is likely speaking English.'
-              : 'The speaker may speak English, Bengali, Hindi, or a natural mix.';
-
-      const response = await withRetry(() =>
-        ai.models.generateContent({
-          model: 'gemini-3.5-transcribe',
-          contents: {
-            parts: [
-              {
-                inlineData: {
-                  mimeType: cleanMime,
-                  data: audioBase64,
-                },
-              },
-              {
-                text: `Transcribe the spoken words accurately in the speaker's natural language. ${langHint} Output ONLY the exact transcribed text with no extra labels or commentary. If the recording contains only silence or background noise with no speech, return an empty string.`,
-              },
-            ],
-          },
-        })
-      );
-
-      const transcript = (response.text ?? '').trim();
-      res.json({ transcript });
-    } catch (err) {
-      const { status, message } = getFriendlyError(err);
-      res.status(status).json({ error: message });
+    } else if (pendingQueue.length < 30 && (parsed.type === 'text' || parsed.type === 'set_language')) {
+      pendingQueue.push(parsed);
     }
   });
 
-  // 2. Conversational AI chat route
-  app.post('/api/voice/chat', async (req: Request, res: Response) => {
+  clientWs.on('close', cleanup);
+  clientWs.on('error', cleanup);
+}
+
+async function startServer() {
+  const app = express();
+
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'microphone=(self)');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    next();
+  });
+  app.use(express.json({ limit: '2mb' }));
+
+  app.options('/api/*', (_req: Request, res: Response) => {
+    res.status(204).end();
+  });
+
+  // Safe non-secret health & diagnostics endpoint
+  app.get('/api/voice/health', (_req: Request, res: Response) => {
+    res.json({
+      ok: true,
+      liveModel: LIVE_MODEL,
+      textModel: TEXT_MODEL,
+      apiVersion: LIVE_API_VERSION,
+      endpoint: LIVE_UPSTREAM_ENDPOINT,
+      wsPath: '/api/live',
+      apiKeyConfigured: Boolean(process.env.GEMINI_API_KEY),
+    });
+  });
+
+  // Text reasoning endpoint powered exclusively by Gemini 4 Hydrogen
+  app.post('/api/chat', async (req: Request, res: Response) => {
     try {
       if (!process.env.GEMINI_API_KEY) {
-        res.status(503).json({ error: 'Voice assistant API key is not configured. Please check Settings > Secrets.' });
+        res.status(503).json({
+          code: 'MISSING_API_KEY',
+          error: 'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets.',
+        });
         return;
       }
 
@@ -245,22 +412,20 @@ async function startServer() {
       };
 
       if (typeof message !== 'string' || !message.trim()) {
-        res.status(400).json({ error: 'Please enter or speak a message.' });
+        res.status(400).json({ code: 'EMPTY_MESSAGE', error: 'Please enter a message.' });
         return;
       }
 
-      const trimmedMessage = message.trim().slice(0, 2000);
-      const lang = sanitizeLanguage(language);
-
-      const safeHistory: ChatTurn[] = Array.isArray(history)
+      const lang = sanitizeLanguage(typeof language === 'string' ? language : null);
+      const safeHistory = Array.isArray(history)
         ? history
             .filter(
-              (item): item is ChatTurn =>
+              (item): item is { role: 'user' | 'assistant'; text: string } =>
                 Boolean(item) &&
                 typeof item === 'object' &&
-                ((item as ChatTurn).role === 'user' || (item as ChatTurn).role === 'assistant') &&
-                typeof (item as ChatTurn).text === 'string' &&
-                (item as ChatTurn).text.trim().length > 0
+                ((item as { role?: unknown }).role === 'user' || (item as { role?: unknown }).role === 'assistant') &&
+                typeof (item as { text?: unknown }).text === 'string' &&
+                (item as { text: string }).text.trim().length > 0
             )
             .slice(-12)
         : [];
@@ -270,106 +435,46 @@ async function startServer() {
           role: turn.role === 'assistant' ? 'model' : 'user',
           parts: [{ text: turn.text.slice(0, 1500) }],
         })),
-        {
-          role: 'user',
-          parts: [{ text: trimmedMessage }],
-        },
+        { role: 'user', parts: [{ text: message.trim().slice(0, 2000) }] },
       ];
 
-      const response = await withRetry(() =>
-        ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
-          contents,
-          config: {
-            systemInstruction: `${PORTFOLIO_SYSTEM_INSTRUCTION}\n\nLanguage instruction: ${LANGUAGE_GUIDANCE[lang]}`,
-            thinkingConfig: {
-              thinkingLevel: ThinkingLevel.LOW,
+      let responseText = '';
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          const result = await textAi.models.generateContent({
+            model: TEXT_MODEL,
+            contents,
+            config: {
+              systemInstruction: buildSystemInstruction(lang),
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             },
-          },
-        })
-      );
+          });
+          responseText = (result.text ?? '').replace(/\*\*([^*]+)\*\*/g, '$1').trim();
+          break;
+        } catch (err) {
+          lastErr = err;
+          const msg = err instanceof Error ? err.message : '';
+          if (attempt < 2 && (msg.includes('503') || msg.includes('UNAVAILABLE'))) {
+            await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+            continue;
+          }
+          throw err;
+        }
+      }
 
-      const reply = normalizeSpeechText(response.text ?? '');
-      if (!reply) {
-        res.status(502).json({ error: 'Assistant returned an empty response. Please try again.' });
+      if (!responseText) {
+        if (lastErr) throw lastErr;
+        res.status(502).json({ code: 'EMPTY_REPLY', error: 'Model returned an empty reply.' });
         return;
       }
 
-      res.json({ reply });
+      res.json({ reply: responseText, model: TEXT_MODEL });
     } catch (err) {
-      const { status, message } = getFriendlyError(err);
-      res.status(status).json({ error: message });
-    }
-  });
-
-  // 3. Natural Text-to-Speech route (returns unary WAV base64)
-  app.post('/api/voice/speak', async (req: Request, res: Response) => {
-    try {
-      if (!process.env.GEMINI_API_KEY) {
-        res.status(503).json({ error: 'Voice assistant API key is not configured. Please check Settings > Secrets.' });
-        return;
-      }
-
-      const { text, voice, language } = req.body as {
-        text?: unknown;
-        voice?: unknown;
-        language?: unknown;
-      };
-
-      if (typeof text !== 'string' || !text.trim()) {
-        res.status(400).json({ error: 'Text is required for speech playback.' });
-        return;
-      }
-
-      const cleanText = normalizeSpeechText(text).slice(0, 1400);
-      const voiceName = typeof voice === 'string' && ALLOWED_VOICES.has(voice) ? voice : 'Charon';
-      const lang = sanitizeLanguage(language);
-      const speechStyle =
-        lang === 'bn'
-          ? 'Warm, natural, polite Indian Bengali (Kolkata) speaker conversing clearly at a comfortable everyday pace'
-          : lang === 'hi'
-            ? 'Warm, natural, polite Indian Hindi speaker conversing clearly at a comfortable everyday pace'
-            : lang === 'en'
-              ? 'Warm, clear, friendly Indian English executive assistant speaking naturally at a comfortable pace'
-              : 'Warm, clear, friendly conversational Indian assistant matching the spoken language naturally at a comfortable pace';
-
-      const response = await withRetry(() =>
-        ttsAi.models.generateContent({
-          model: 'gemini-3.8-flash-lite-tts',
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                {
-                  text: cleanText,
-                  speechMetadata: {
-                    style: speechStyle,
-                  },
-                },
-              ],
-            },
-          ],
-          config: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName },
-              },
-            },
-          },
-        })
-      );
-
-      const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if (!base64Audio) {
-        res.status(502).json({ error: 'Could not generate voice audio. Please try playing again.' });
-        return;
-      }
-
-      res.json({ audioBase64: base64Audio, mimeType: 'audio/wav' });
-    } catch (err) {
-      const { status, message } = getFriendlyError(err);
-      res.status(status).json({ error: message });
+      const errObj = err as { status?: number; code?: string | number; message?: string };
+      const status = typeof errObj?.status === 'number' && errObj.status >= 400 ? errObj.status : 500;
+      const message = redactSecrets(errObj?.message || 'Text chat request failed.');
+      res.status(status).json({ code: String(errObj?.code ?? status), error: message });
     }
   });
 
@@ -388,8 +493,23 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  const server = http.createServer(app);
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 4 * 1024 * 1024 });
+
+  wss.on('connection', handleLiveConnection);
+
+  server.on('upgrade', (req: IncomingMessage, socket: Duplex, head: Buffer) => {
+    const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+    if (pathname === '/api/live') {
+      wss.handleUpgrade(req, socket, head, (ws) => {
+        wss.emit('connection', ws, req);
+      });
+    }
+    // Non-/api/live upgrade requests are left untouched.
+  });
+
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://0.0.0.0:${PORT} (Gemini Live: ${LIVE_MODEL} @ ${LIVE_API_VERSION})`);
   });
 }
 
