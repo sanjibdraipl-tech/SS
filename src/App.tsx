@@ -21,6 +21,7 @@ import Footer from './components/Footer';
 import MobileStickyActionBar from './components/MobileStickyActionBar';
 import CvModal from './components/CvModal';
 import LegalModal from './components/LegalModal';
+import VoiceChatAgent from './components/VoiceChatAgent';
 
 export default function App() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
@@ -28,13 +29,13 @@ export default function App() {
   
   // Manage user-uploaded personal photo with localStorage persistence
   const [userPhoto, setUserPhoto] = useState<string>(() => {
-    return localStorage.getItem('sanjib_custom_profile_photo') || '';
+    return localStorage.getItem('sanjib_custom_profile_photo_v2') || '';
   });
 
   const handlePhotoUpload = (newPhotoUrl: string) => {
     setUserPhoto(newPhotoUrl);
     try {
-      localStorage.setItem('sanjib_custom_profile_photo', newPhotoUrl);
+      localStorage.setItem('sanjib_custom_profile_photo_v2', newPhotoUrl);
     } catch (e) {
       console.warn('LocalStorage limit reached for photo', e);
     }
@@ -113,6 +114,9 @@ export default function App() {
 
       {/* 18. Mobile Sticky Action Bar */}
       <MobileStickyActionBar />
+
+      {/* 19. Floating Voice & Text Chat Assistant */}
+      <VoiceChatAgent />
 
       {/* Executive CV Modal */}
       <CvModal

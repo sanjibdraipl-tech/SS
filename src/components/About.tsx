@@ -1,8 +1,9 @@
 import { useRef, ChangeEvent } from 'react';
 import { Check, ArrowRight, Award, ShieldCheck, Briefcase, Camera, HardHat, Cog, Cpu } from 'lucide-react';
 import { ABOUT_HIGHLIGHTS, CONTACT_INFO } from '../data/portfolioData';
-import sanjibPortraitDefault from '../assets/images/sanjib_profile_photo_1787592360152.jpg';
 import EngineeringLogo from './EngineeringLogo';
+
+const SANJIB_PORTRAIT_DEFAULT = '/assets/aistudio/Sanjib_Sarkar_ba7512e2.png';
 
 interface AboutProps {
   onOpenCvModal?: () => void;
@@ -12,7 +13,7 @@ interface AboutProps {
 
 export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: AboutProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const currentPhoto = userPhoto || sanjibPortraitDefault;
+  const currentPhoto = userPhoto || SANJIB_PORTRAIT_DEFAULT;
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -54,10 +55,10 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
               {/* Sanjib Photo in About Card */}
               <div className="flex items-center gap-4 mb-6">
                 <div className="relative group/photo shrink-0">
-                  <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border-2 border-[#E8B735] shadow-md bg-slate-950">
+                  <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border-2 border-[#E8B735] shadow-md bg-white">
                     <img
                       src={currentPhoto}
-                      alt="SANJIB - Construction P&M Specialist Photo"
+                      alt="Sanjib Sarkar - Construction P&M Specialist Photo"
                       className="w-full h-full object-cover object-top"
                       referrerPolicy="no-referrer"
                     />
