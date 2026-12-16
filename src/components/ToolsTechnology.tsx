@@ -11,35 +11,35 @@ export default function ToolsTechnology() {
   };
 
   return (
-    <section id="tools" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section id="tools" className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2">
             <Cpu className="w-3.5 h-3.5" />
             <span>Digital Stack &amp; Software Mastery</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 font-english">
             Tools &amp; Technology Stack
           </h2>
-          <p className="text-base text-slate-600">
+          <p className="text-sm sm:text-base text-slate-600">
             A potent combination of Enterprise ERP, Power BI, Advanced Excel models, and Artificial Intelligence automation.
           </p>
         </div>
 
         {/* 5 Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {TOOLS_CATEGORIES.map((cat, idx) => (
             <div
               key={idx}
-              className={`bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200 hover:border-[#1267D3]/60 hover:bg-white hover:shadow-lg transition-all flex flex-col justify-between ${
+              className={`bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 hover:border-[#1267D3]/60 hover:bg-white hover:shadow-lg transition-all flex flex-col justify-between ${
                 idx === 0 ? 'lg:col-span-1' : ''
               }`}
             >
               <div>
                 {/* Category Header */}
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-xl bg-white shadow-xs border border-slate-200 flex items-center justify-center">
                     {getCategoryIcon(cat.category)}
                   </div>
@@ -50,12 +50,12 @@ export default function ToolsTechnology() {
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                <p className="text-xs text-slate-500 mb-3.5 leading-relaxed">
                   {cat.description}
                 </p>
 
                 {/* Tool Items */}
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {cat.tools.map((tool, tIdx) => (
                     <div
                       key={tIdx}
@@ -77,7 +77,7 @@ export default function ToolsTechnology() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-3 border-t border-slate-200/80 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+              <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Hands-on Applied Proficiency</span>
               </div>

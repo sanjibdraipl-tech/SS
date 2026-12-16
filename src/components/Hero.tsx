@@ -14,7 +14,7 @@ interface HeroProps {
 export default function Hero({}: HeroProps) {
 
   return (
-    <section id="home" className="relative bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white pt-6 pb-10 md:pt-8 md:pb-12 border-b border-slate-800 overflow-hidden">
+    <section id="home" className="relative bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white pt-4 pb-6 md:pt-5 md:pb-8 border-b border-slate-800 overflow-hidden">
       
       {/* AI App Ambient Background Glows & Patterns */}
       <div className="absolute inset-0 bg-dark-grid-pattern opacity-30 pointer-events-none" />
@@ -29,7 +29,7 @@ export default function Hero({}: HeroProps) {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-center gap-3 mb-6"
+          className="flex flex-wrap items-center gap-2.5 mb-4"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 text-blue-300 text-xs font-semibold border border-blue-400/20 backdrop-blur-md shadow-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -43,7 +43,7 @@ export default function Hero({}: HeroProps) {
         </motion.div>
 
         {/* Main Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
           
           {/* Left Column: Core Positioning (Selected Target Container) */}
           <motion.div
@@ -54,21 +54,21 @@ export default function Hero({}: HeroProps) {
           >
             
             {/* Professional Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-extrabold text-white tracking-tight leading-[1.15] mb-5 font-english">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-extrabold text-white tracking-tight leading-[1.15] mb-3.5 font-english">
               Construction Plant &amp; Machinery Specialist{' '}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#1267D3] via-blue-400 to-[#E8B735] mt-1.5">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#1267D3] via-blue-400 to-[#E8B735] mt-1">
                 with P&amp;M Digitalization &amp; Predictive Reliability
               </span>
             </h1>
 
             {/* Subtitle / Value Proposition */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+            <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl mb-5">
               Driving maximum fleet availability, predictive maintenance (PMS/RCA), turnkey plant erection, and digital transformation across <strong className="text-white font-semibold">Road Expressways, Metro Viaducts, Major Bridges, Flyovers</strong>, and Heavy Production Plants with advanced telematics and operational governance.
             </p>
 
             {/* Core Domain Badges */}
-            <div className="w-full pt-4 border-t border-slate-800/80">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2.5">
+            <div className="w-full pt-3 border-t border-slate-800/80">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
                 Technical Core Mastery:
               </span>
               <div className="flex flex-wrap items-center gap-2">
@@ -99,16 +99,16 @@ export default function Hero({}: HeroProps) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-5 w-full"
           >
-            <div className="relative bg-slate-800/90 rounded-3xl p-5 sm:p-7 border border-slate-700/80 shadow-2xl backdrop-blur-md overflow-hidden hover:border-slate-600 transition-colors">
+            <div className="relative bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700/80 shadow-2xl backdrop-blur-md overflow-hidden hover:border-slate-600 transition-colors">
               
               {/* Corner Badge */}
-              <div className="absolute top-0 right-0 px-3.5 py-1.5 bg-gradient-to-l from-[#1267D3] to-[#4B2E9B] text-white text-[11px] font-bold rounded-bl-2xl uppercase tracking-wider flex items-center gap-1.5 shadow-sm z-10">
+              <div className="absolute top-0 right-0 px-3 py-1 bg-gradient-to-l from-[#1267D3] to-[#4B2E9B] text-white text-[11px] font-bold rounded-bl-xl uppercase tracking-wider flex items-center gap-1.5 shadow-sm z-10">
                 <Cpu className="w-3.5 h-3.5 text-amber-300" />
                 <span>Verified Technical Authority</span>
               </div>
 
               {/* Engineering Identity Header */}
-              <div className="flex items-center gap-4 mb-5 pt-1">
+              <div className="flex items-center gap-3.5 mb-3.5 pt-1">
                 <div className="p-3 rounded-2xl bg-slate-900 border border-blue-500/30 shadow-lg shrink-0">
                   <EngineeringLogo size="lg" />
                 </div>
@@ -127,27 +127,27 @@ export default function Hero({}: HeroProps) {
               </div>
 
               {/* Verified Value Metrics Grid */}
-              <div className="grid grid-cols-2 gap-2.5 mb-5">
-                <div className="bg-slate-900/80 rounded-xl p-3 border border-slate-700/70 hover:border-amber-400/40 transition-colors">
-                  <span className="text-xl sm:text-2xl font-extrabold text-[#E8B735] block">Heavy Plant</span>
+              <div className="grid grid-cols-2 gap-2 mb-3.5">
+                <div className="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/70 hover:border-amber-400/40 transition-colors">
+                  <span className="text-lg sm:text-xl font-extrabold text-[#E8B735] block">Heavy Plant</span>
                   <span className="text-[11px] text-slate-300 font-medium">Fleet &amp; Commissioning</span>
                 </div>
-                <div className="bg-slate-900/80 rounded-xl p-3 border border-slate-700/70 hover:border-blue-400/40 transition-colors">
-                  <span className="text-xl sm:text-2xl font-extrabold text-white block">Road &amp; Metro</span>
+                <div className="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/70 hover:border-blue-400/40 transition-colors">
+                  <span className="text-lg sm:text-xl font-extrabold text-white block">Road &amp; Metro</span>
                   <span className="text-[11px] text-slate-300 font-medium">Mega Project Packages</span>
                 </div>
-                <div className="bg-slate-900/80 rounded-xl p-3 border border-slate-700/70 hover:border-blue-400/40 transition-colors">
-                  <span className="text-xl sm:text-2xl font-extrabold text-blue-400 block">PMS / RCA</span>
+                <div className="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/70 hover:border-blue-400/40 transition-colors">
+                  <span className="text-lg sm:text-xl font-extrabold text-blue-400 block">PMS / RCA</span>
                   <span className="text-[11px] text-slate-300 font-medium">Downtime Reduction</span>
                 </div>
-                <div className="bg-slate-900/80 rounded-xl p-3 border border-slate-700/70 hover:border-emerald-400/40 transition-colors">
-                  <span className="text-xl sm:text-2xl font-extrabold text-emerald-400 block">SAP PM &amp; AI</span>
+                <div className="bg-slate-900/80 rounded-xl p-2.5 border border-slate-700/70 hover:border-emerald-400/40 transition-colors">
+                  <span className="text-lg sm:text-xl font-extrabold text-emerald-400 block">SAP PM &amp; AI</span>
                   <span className="text-[11px] text-slate-300 font-medium">Real-Time Dashboards</span>
                 </div>
               </div>
 
               {/* Machinery & Sector Tags */}
-              <div className="space-y-1.5 mb-4">
+              <div className="space-y-1 mb-3">
                 <p className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
                   Specialized Heavy Fleet &amp; Plants
                 </p>
@@ -186,8 +186,8 @@ export default function Hero({}: HeroProps) {
         </div>
 
         {/* Trust Strip / Stats Ribbon */}
-        <div className="mt-8 pt-6 border-t border-slate-800">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="mt-5 pt-4 border-t border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {HERO_TRUST_ITEMS.map((item, idx) => (
               <motion.div
                 key={idx}
@@ -195,7 +195,7 @@ export default function Hero({}: HeroProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="bg-slate-800/60 rounded-2xl p-4 sm:p-5 border border-slate-700/80 shadow-md hover:border-[#1267D3]/60 hover:bg-slate-800 transition-all flex items-center gap-3.5 group cursor-pointer"
+                className="bg-slate-800/60 rounded-xl p-3.5 sm:p-4 border border-slate-700/80 shadow-md hover:border-[#1267D3]/60 hover:bg-slate-800 transition-all flex items-center gap-3 group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center font-bold text-base shrink-0 group-hover:scale-110 group-hover:bg-[#1267D3] group-hover:text-white transition-all">
                   0{idx + 1}

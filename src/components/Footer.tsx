@@ -12,11 +12,11 @@ export default function Footer({ onOpenLegalModal }: FooterProps) {
   };
 
   return (
-    <footer className="bg-slate-950 text-slate-400 pt-10 pb-16 md:pb-10 border-t border-slate-800">
+    <footer className="bg-slate-950 text-slate-400 pt-6 pb-12 md:pb-6 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main 4-column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 pb-5 border-b border-slate-800">
           
           {/* Col 1: Brand & Positioning (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
@@ -33,7 +33,7 @@ export default function Footer({ onOpenLegalModal }: FooterProps) {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Construction Plant &amp; Machinery specialist with 26+ years of field leadership across National Highway Expressways, Metro Rail Viaducts, Major Bridges, and heavy production plants — specializing in maintenance reliability, SAP PM, and AI automation.
+              Plant &amp; Machinery Operations, Maintenance Reliability (PMS/RCA), SAP S/4HANA RISE, Nway ERP &amp; Power BI Digitalization Specialist.
             </p>
 
             <div className="pt-2 text-xs text-slate-500 font-mono">
@@ -129,7 +129,7 @@ export default function Footer({ onOpenLegalModal }: FooterProps) {
         </div>
 
         {/* Bottom Bar: Copyright, Legal Links, Scroll to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <p className="text-slate-500">
             &copy; {new Date().getFullYear()} <strong className="text-slate-400 font-semibold">{CONTACT_INFO.brandName}</strong>. All rights reserved. Professional P&amp;M &amp; Digitalization Profile.
           </p>

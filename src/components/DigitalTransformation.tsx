@@ -28,7 +28,7 @@ export default function DigitalTransformation() {
   };
 
   return (
-    <section id="digitalization" className="py-10 md:py-12 bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white relative overflow-hidden border-b border-slate-800">
+    <section id="digitalization" className="py-5 md:py-7 bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white relative overflow-hidden border-b border-slate-800">
       
       {/* AI App Ambient Background Glows */}
       <div className="absolute inset-0 bg-dark-grid-pattern opacity-30 pointer-events-none" />
@@ -38,25 +38,25 @@ export default function DigitalTransformation() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-7">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold uppercase tracking-wider mb-3 border border-white/15">
+        <div className="text-center max-w-3xl mx-auto mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 border border-white/15">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Digitalization &amp; AI Edge</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2 font-english">
             From Traditional P&amp;M to Digital &amp; AI-Enabled P&amp;M
           </h2>
-          <p className="text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             Replacing paper logbooks and reactive breakdowns with structured SAP S/4HANA (SAP RISE) &amp; Nway ERP workflows, automated Power BI analytics, and AI-assisted predictive maintenance.
           </p>
         </div>
 
         {/* Tech Chips Ribbon */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-4xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 mb-5 max-w-4xl mx-auto">
           {techChips.map((tech, idx) => (
             <span
               key={idx}
-              className="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 backdrop-blur-md border border-slate-700 text-xs font-semibold text-slate-200 transition-colors shadow-xs"
+              className="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 backdrop-blur-md border border-slate-700 text-xs font-semibold text-slate-200 transition-colors shadow-xs"
             >
               {tech}
             </span>
@@ -64,8 +64,8 @@ export default function DigitalTransformation() {
         </div>
 
         {/* High Impact Digital Dashboard Visual Card */}
-        <div className="mb-10 bg-slate-800/90 rounded-3xl p-5 sm:p-8 border border-slate-700/90 shadow-2xl backdrop-blur-md">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-700">
+        <div className="mb-6 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700/90 shadow-2xl backdrop-blur-md">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 mb-4 pb-3.5 border-b border-slate-700">
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-blue-500/20 text-blue-300 border border-blue-400/30 uppercase tracking-wide">
@@ -92,7 +92,7 @@ export default function DigitalTransformation() {
           </div>
 
           {/* Image Showcase Container */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             
             {/* Dashboard Screenshot with SEO figure markup */}
             <div className="lg:col-span-8">
@@ -152,11 +152,11 @@ export default function DigitalTransformation() {
         </div>
 
         {/* Transformation Flow: Desktop 3x2 interactive stepped cards, Mobile vertical timeline */}
-        <div className="hidden lg:grid grid-cols-3 gap-6 mb-12">
+        <div className="hidden lg:grid grid-cols-3 gap-4 mb-6">
           {TRANSFORMATION_STEPS.map((step, idx) => (
             <div
               key={step.step}
-              className="relative bg-slate-800/70 backdrop-blur-md rounded-3xl p-6 border border-slate-700 hover:border-amber-400/50 hover:bg-slate-800 transition-all group flex flex-col justify-between"
+              className="relative bg-slate-800/70 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-slate-700 hover:border-amber-400/50 hover:bg-slate-800 transition-all group flex flex-col justify-between"
             >
               <div>
                 {/* Step Index & Icon */}
@@ -190,20 +190,20 @@ export default function DigitalTransformation() {
         </div>
 
         {/* Mobile Vertical Timeline */}
-        <div className="lg:hidden relative border-l-2 border-amber-400/40 ml-4 pl-6 space-y-8 mb-12">
+        <div className="lg:hidden relative border-l-2 border-amber-400/40 ml-4 pl-6 space-y-5 mb-6">
           {TRANSFORMATION_STEPS.map((step) => (
             <div key={step.step} className="relative">
               <div className="absolute -left-[35px] top-1 w-6 h-6 rounded-full bg-slate-900 border-2 border-amber-400 flex items-center justify-center text-[10px] font-bold text-amber-400">
                 {step.step}
               </div>
-              <div className="bg-slate-800/80 rounded-2xl p-5 border border-slate-700">
+              <div className="bg-slate-800/80 rounded-2xl p-4 border border-slate-700">
                 <div className="flex items-center gap-2 mb-1">
                   {getStepIcon(step.icon)}
                   <h3 className="text-base font-bold text-white">
                     {step.step}. {step.title}
                   </h3>
                 </div>
-                <p className="text-xs font-semibold text-blue-300 mb-2">
+                <p className="text-xs font-semibold text-blue-300 mb-1.5">
                   {step.subtitle}
                 </p>
                 <p className="text-xs text-slate-300 leading-relaxed">
@@ -218,7 +218,7 @@ export default function DigitalTransformation() {
         <ErpIntegrationHub />
 
         {/* Bottom Banner */}
-        <div className="mt-10 bg-gradient-to-r from-[#1267D3]/20 via-[#4B2E9B]/30 to-amber-500/10 rounded-2xl p-6 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div className="mt-6 bg-gradient-to-r from-[#1267D3]/20 via-[#4B2E9B]/30 to-amber-500/10 rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
           <div>
             <h4 className="text-base sm:text-lg font-bold text-white">
               Ready to modernize your project's Plant &amp; Machinery reporting?

@@ -99,7 +99,7 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
   };
 
   return (
-    <section id="expertise" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section id="expertise" className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -108,22 +108,22 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-8"
+          className="text-center max-w-3xl mx-auto mb-5"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2 border border-blue-100">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>Specialized Capabilities</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 font-english">
             Construction Plant &amp; Machinery Expertise
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             6 core domains covering heavy plant setup, fleet reliability, operational maintenance, and data-driven digital transformation.
           </p>
         </motion.div>
 
         {/* 6 Cards Grid: Desktop 3x2, Tablet 2 cols, Mobile 1 col with Light Color Tones */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {EXPERTISE_CARDS.map((card, idx) => {
             const theme = CARD_LIGHT_THEMES[idx % CARD_LIGHT_THEMES.length];
             return (
@@ -133,12 +133,12 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`${theme.cardBg} rounded-3xl p-6 sm:p-7 border ${theme.borderColor} shadow-sm hover:shadow-xl ${theme.shadowHover} transition-all duration-300 group flex flex-col justify-between`}
+                className={`${theme.cardBg} rounded-2xl p-4 sm:p-5 border ${theme.borderColor} shadow-sm hover:shadow-xl ${theme.shadowHover} transition-all duration-300 group flex flex-col justify-between`}
               >
                 <div>
                   {/* Card Header: Icon + Number Badge */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className={`w-12 h-12 rounded-2xl ${theme.iconBg} flex items-center justify-center transition-transform group-hover:scale-105 shadow-xs`}>
+                  <div className="flex items-center justify-between mb-3.5">
+                    <div className={`w-10 h-10 rounded-xl ${theme.iconBg} flex items-center justify-center transition-transform group-hover:scale-105 shadow-xs`}>
                       {getIcon(card.icon)}
                     </div>
                     <span className={`text-xs font-mono font-bold ${theme.numberColor} bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/60 shadow-2xs`}>
@@ -150,12 +150,12 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
                   <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1 group-hover:text-[#1267D3] transition-colors font-english">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-slate-600 font-semibold mb-4">
+                  <p className="text-xs text-slate-600 font-semibold mb-3">
                     {card.subtitle}
                   </p>
 
                   {/* Detailed Points */}
-                  <ul className="space-y-2.5 mb-6 text-xs sm:text-sm text-slate-700">
+                  <ul className="space-y-1.5 mb-4 text-xs sm:text-sm text-slate-700">
                     {card.points.map((point, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2 leading-relaxed">
                         <CheckCircle2 className={`w-4 h-4 ${theme.checkColor} mt-0.5 shrink-0`} />
@@ -166,7 +166,7 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
                 </div>
 
                 {/* Card Footer Badge */}
-                <div className="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between">
                   <span className={`inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold border ${theme.badgeBg} shadow-2xs`}>
                     {card.badge}
                   </span>

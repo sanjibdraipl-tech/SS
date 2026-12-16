@@ -48,26 +48,26 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section id="contact" className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2">
             <Mail className="w-3.5 h-3.5" />
             <span>Connect &amp; Inquire</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 font-english">
             Let's Discuss Your P&amp;M Requirement
           </h2>
-          <p className="text-base text-slate-600">
+          <p className="text-sm sm:text-base text-slate-600">
             Reach out directly for Plant &amp; Machinery leadership roles, fleet uptime audits, chronic breakdown troubleshooting, or digital dashboard implementation.
           </p>
         </div>
 
         {/* Single-Column Balanced Inquiry Form + Instant WhatsApp Bar (Direct Contact Information Box removed) */}
-        <div className="max-w-4xl mx-auto space-y-5">
-          <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div className="max-w-4xl mx-auto space-y-4">
+          <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
               
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
@@ -227,7 +227,7 @@ export default function ContactSection() {
           </div>
 
           {/* Direct Quick WhatsApp Banner */}
-          <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-2xl p-4 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 className="text-base font-bold text-white">Instant WhatsApp Inquiry</h4>
               <p className="text-xs text-emerald-100 mt-0.5">

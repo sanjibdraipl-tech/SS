@@ -29,12 +29,12 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
   };
 
   return (
-    <section id="about" className="py-6 md:py-8 bg-slate-50 relative border-b border-slate-200">
+    <section id="about" className="py-4 md:py-5 bg-slate-50 relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header Tag */}
-        <div className="flex flex-col items-start mb-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-1.5 border border-blue-100">
+        <div className="flex flex-col items-start mb-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-1 border border-blue-100">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Executive Profile &amp; Background</span>
           </div>
@@ -43,13 +43,13 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
           </h2>
         </div>
 
-        <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#1267D3] rounded-3xl p-5 sm:p-6 lg:p-7 text-white shadow-xl overflow-hidden border border-slate-700/60">
+        <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#1267D3] rounded-2xl p-4 sm:p-5 border border-slate-700/60 text-white shadow-xl overflow-hidden">
           {/* Background Ambient Glow */}
           <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-[#4B2E9B]/40 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             {/* Left Identity & Metrics inside Blue Block */}
-            <div className="lg:col-span-5 space-y-5">
+            <div className="lg:col-span-5 space-y-3.5">
               <div className="flex items-center gap-4">
                 <div className="relative group/photo shrink-0">
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#E8B735] shadow-md bg-white">
@@ -89,38 +89,38 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
                     </p>
                   </div>
                   <p className="text-[11px] text-slate-300 font-mono mt-1">
-                    26+ Yrs Execution &bull; {CONTACT_INFO.city}
+                    Head of P&amp;M &amp; Digital Lead &bull; {CONTACT_INFO.city}
                   </p>
                 </div>
               </div>
 
               {/* Quick Metrics */}
-              <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="bg-black/25 rounded-xl p-3.5 border border-white/10">
-                  <span className="block text-2xl font-extrabold text-[#E8B735] tabular-nums">26+</span>
+              <div className="grid grid-cols-2 gap-2.5 text-center">
+                <div className="bg-black/25 rounded-xl p-2.5 border border-white/10">
+                  <span className="block text-xl sm:text-2xl font-extrabold text-[#E8B735] tabular-nums">26+</span>
                   <span className="text-[11px] text-slate-300 uppercase tracking-wide">Years Field Exp</span>
                 </div>
-                <div className="bg-black/25 rounded-xl p-3.5 border border-white/10">
-                  <span className="block text-2xl font-extrabold text-white tabular-nums">4+</span>
+                <div className="bg-black/25 rounded-xl p-2.5 border border-white/10">
+                  <span className="block text-xl sm:text-2xl font-extrabold text-white tabular-nums">4+</span>
                   <span className="text-[11px] text-slate-300 uppercase tracking-wide">Key Sectors</span>
                 </div>
               </div>
             </div>
 
             {/* Right Short Executive Summary, Highlights & Actions inside Blue Block */}
-            <div className="lg:col-span-7 lg:pl-8 lg:border-l lg:border-white/15 space-y-5">
-              <div className="space-y-2.5">
+            <div className="lg:col-span-7 lg:pl-6 lg:border-l lg:border-white/15 space-y-3.5">
+              <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider text-[11px]">
                   <Briefcase className="w-3.5 h-3.5" />
-                  <span>26+ Years Construction P&amp;M &amp; Digital Leadership</span>
+                  <span>Executive Summary &amp; Core Strengths</span>
                 </div>
                 <p className="text-sm sm:text-base text-white/95 leading-relaxed font-medium">
-                  Senior Construction Plant &amp; Machinery (P&amp;M) specialist across National Highways, Metro Rail Viaducts, Major River Bridges &amp; Production Plants — uniting preventive maintenance (PMS/RCA) with SAP S/4HANA (RISE), Nway ERP, Power BI &amp; AI automation.
+                  Leading fleet mobilization, plant erection, preventive reliability (PMS/RCA), and SAP S/4HANA (RISE), Nway ERP &amp; Power BI automation across major infrastructure projects.
                 </p>
               </div>
 
               {/* Short Key Strengths Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-100">
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Fleet Planning, Erection &amp; Commissioning</span>
@@ -140,7 +140,7 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
               </div>
 
               {/* Action & Contact Row */}
-              <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href="#projects"

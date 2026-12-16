@@ -78,22 +78,22 @@ export default function ErpIntegrationHub() {
   const frequencyOptions = ['All', 'Daily', 'Per event', 'Per issue', 'Per bill', 'Monthly', 'Once + on change', 'Once'];
 
   return (
-    <div id="erp-architecture" className="mt-14 pt-12 border-t border-slate-800">
+    <div id="erp-architecture" className="mt-6 pt-5 border-t border-slate-800">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
         <div>
-          <p className="text-xs font-semibold text-amber-300 tracking-wide mb-2">
+          <p className="text-xs font-semibold text-amber-300 tracking-wide mb-1">
             Enterprise Asset Management &middot; SAP S/4HANA RISE &middot; Nway ERP
           </p>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-english text-balance">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight font-english text-balance">
             SAP S/4HANA (RISE) &amp; Nway ERP P&amp;M Process Architecture
           </h3>
-          <p className="text-sm text-slate-300 mt-2 max-w-3xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl leading-relaxed">
             End-to-end Plant Maintenance workflows spanning 10 SAP S/4HANA order types (PM02–PM99), 7-screen Equipment Requisition governance, Nway ERP job-card and fuel controls, and bi-directional Power BI telemetry across NHAI Road, Metro Viaduct, and Major Bridge fleets.
           </p>
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-slate-300 shrink-0 tabular-nums font-mono">
+        <div className="flex items-center gap-5 text-xs text-slate-300 shrink-0 tabular-nums font-mono">
           <div>
             <span className="text-slate-400 block">Fleet Catalog Scope</span>
             <span className="text-base font-bold text-white">₹140.71 Cr · 90 Groups</span>
@@ -110,7 +110,7 @@ export default function ErpIntegrationHub() {
       <div
         role="tablist"
         aria-label="ERP Architecture Modules"
-        className="flex items-center gap-1.5 p-1.5 bg-slate-950/80 border border-slate-800 rounded-xl overflow-x-auto mb-8"
+        className="flex items-center gap-1.5 p-1 bg-slate-950/80 border border-slate-800 rounded-xl overflow-x-auto mb-4"
       >
         {hubTabs.map((tab) => {
           const Icon = tab.icon;
@@ -139,10 +139,10 @@ export default function ErpIntegrationHub() {
       {/* TAB 1: SAP S/4HANA & RISE (10 PM PROCESSES + ORDER STATUS PATH)    */}
       {/* ================================================================= */}
       {activeTab === 'sap_pm' && (
-        <div className="space-y-8">
+        <div className="space-y-4">
           {/* Order Status Path Bar */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
                 <h4 className="text-base font-bold text-white">SAP PM Order System Status Lifecycle</h4>
                 <p className="text-xs text-slate-400">
@@ -154,7 +154,7 @@ export default function ErpIntegrationHub() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-3">
               {SAP_ORDER_STATUS_PATH.map((st) => {
                 const selected = st.code === selectedStatusCode;
                 return (
@@ -162,7 +162,7 @@ export default function ErpIntegrationHub() {
                     key={st.code}
                     type="button"
                     onClick={() => setSelectedStatusCode(st.code)}
-                    className={`text-left p-3 rounded-xl border transition-colors cursor-pointer ${
+                    className={`text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
                       selected
                         ? 'bg-[#1267D3]/20 border-[#1267D3] text-white'
                         : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
@@ -172,13 +172,13 @@ export default function ErpIntegrationHub() {
                       <span className="font-mono font-bold text-sm text-amber-300">{st.code}</span>
                       <span className="text-[11px] text-slate-400 truncate">{st.label}</span>
                     </div>
-                    <span className="text-[11px] text-slate-400 block mt-1 truncate">{st.triggerStep}</span>
+                    <span className="text-[11px] text-slate-400 block mt-0.5 truncate">{st.triggerStep}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
               <div className="space-y-1">
                 <p className="text-white font-semibold">
                   {activeStatus.code} ({activeStatus.label}) &middot; {activeStatus.triggerStep}
@@ -193,7 +193,7 @@ export default function ErpIntegrationHub() {
           </div>
 
           {/* 10 Processes Selector + Detailed Swimlane Inspector */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Left Process List */}
             <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
               <div className="px-2 pb-2 mb-2 border-b border-slate-800 flex items-center justify-between">
@@ -230,8 +230,8 @@ export default function ErpIntegrationHub() {
             </div>
 
             {/* Right Process Swimlane Detail */}
-            <div className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-6">
-              <div className="pb-4 border-b border-slate-800">
+            <div className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div className="pb-3 border-b border-slate-800">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-1.5">
                   <span className="font-mono font-bold text-amber-300">Process {activeProcess.part}</span>
                   <span aria-hidden="true">&middot;</span>
@@ -311,11 +311,11 @@ export default function ErpIntegrationHub() {
       {/* TAB 2: NWAY ERP (CONSTRUCTION P&M SOP MANUAL)                     */}
       {/* ================================================================= */}
       {activeTab === 'nway_erp' && (
-        <div className="space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Module Selector */}
-            <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
-              <div className="px-2 pb-2 mb-2 border-b border-slate-800 flex items-center justify-between">
+            <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+              <div className="px-2 pb-2 mb-1.5 border-b border-slate-800 flex items-center justify-between">
                 <h4 className="text-sm font-bold text-white">Nway ERP P&amp;M Process Modules</h4>
                 <span className="text-xs font-mono text-slate-400 tabular-nums">PM-SOP-001</span>
               </div>
@@ -326,7 +326,7 @@ export default function ErpIntegrationHub() {
                     key={mod.chapter}
                     type="button"
                     onClick={() => setSelectedNwayChapter(mod.chapter)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                    className={`w-full text-left px-3 py-2 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                       isSelected
                         ? 'bg-[#1267D3] border-[#1267D3] text-white'
                         : 'bg-slate-950/40 border-slate-800/80 text-slate-300 hover:bg-slate-800/70 hover:text-white'
@@ -345,9 +345,9 @@ export default function ErpIntegrationHub() {
             </div>
 
             {/* Active Module Detail + Approval Matrix */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
-                <div className="pb-4 border-b border-slate-800">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
+                <div className="pb-3 border-b border-slate-800">
                   <div className="text-xs font-mono text-amber-300 mb-1">
                     Chapter {String(activeNway.chapter).padStart(2, '0')} &middot; {activeNway.menuPath}
                   </div>
@@ -375,11 +375,11 @@ export default function ErpIntegrationHub() {
               </div>
 
               {/* Financial & Operational Approval Matrix */}
-              <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
                 <h4 className="text-base font-bold text-white mb-1">
                   Nway ERP P&amp;M Approval Authority Matrix
                 </h4>
-                <p className="text-xs text-slate-400 mb-4">
+                <p className="text-xs text-slate-400 mb-3">
                   Segregation of duties: initiator cannot self-approve; pending entries &gt;24h auto-escalate.
                 </p>
                 <div className="overflow-x-auto">
@@ -412,9 +412,9 @@ export default function ErpIntegrationHub() {
       {/* TAB 3: SAP S/4HANA RISE <-> NWAY ERP <-> POWER BI FIELD MAPPING   */}
       {/* ================================================================= */}
       {activeTab === 'field_map' && (
-        <div className="space-y-8">
+        <div className="space-y-4">
           {/* Search & Frequency Filter Bar */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <h4 className="text-lg font-bold text-white">
@@ -506,15 +506,15 @@ export default function ErpIntegrationHub() {
           </div>
 
           {/* Core DAX Measures + Multi-Site Automation Benchmark */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-amber-300" />
                 <h4 className="text-base font-bold text-white">Power BI Star Schema &amp; DAX Measures</h4>
               </div>
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {CORE_DAX_MEASURES.map((dax) => (
-                  <div key={dax.name} className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+                  <div key={dax.name} className="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
                     <div className="flex items-center justify-between gap-2 text-xs mb-1">
                       <span className="font-bold text-white">{dax.name}</span>
                       <span className="font-mono text-emerald-400 tabular-nums">{dax.snapshot}</span>
@@ -525,7 +525,7 @@ export default function ErpIntegrationHub() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+            <div className="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
               <div>
                 <h4 className="text-base font-bold text-white">Multi-Project 28-Day Fleet Automation Snapshot</h4>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -586,9 +586,9 @@ export default function ErpIntegrationHub() {
       {/* TAB 4: ERN 7-STAGE GOVERNANCE WORKFLOW                            */}
       {/* ================================================================= */}
       {activeTab === 'ern_flow' && (
-        <div className="space-y-6">
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
-            <div className="mb-5">
+        <div className="space-y-4">
+          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+            <div className="mb-3.5">
               <h4 className="text-lg font-bold text-white">
                 Equipment Requisition Note (ERN) &mdash; 7-Screen SAP Fiori Governance
               </h4>
@@ -598,7 +598,7 @@ export default function ErpIntegrationHub() {
             </div>
 
             {/* 7-Screen Stepper Buttons */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-4">
               {ERN_SEVEN_SCREENS.map((scr) => {
                 const isSelected = scr.screen === activeErn.screen;
                 return (

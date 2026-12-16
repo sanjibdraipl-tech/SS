@@ -196,7 +196,7 @@ export default function PlantAnalyticsDashboard() {
   ];
 
   return (
-    <section id="analytics" className="py-10 md:py-12 bg-slate-900 text-white relative border-b border-slate-800 overflow-hidden">
+    <section id="analytics" className="py-5 md:py-7 bg-slate-900 text-white relative border-b border-slate-800 overflow-hidden">
       
       {/* Ambient Grid Glows */}
       <div className="absolute inset-0 bg-dark-grid-pattern opacity-25 pointer-events-none" />
@@ -206,9 +206,9 @@ export default function PlantAnalyticsDashboard() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7 pb-5 border-b border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4 pb-4 border-b border-slate-800">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3 border border-blue-500/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs font-bold uppercase tracking-wider mb-2 border border-blue-500/20">
               <Activity className="w-3.5 h-3.5 text-amber-400" />
               <span>Plant &amp; Machinery Analytical Framework</span>
             </div>
@@ -240,7 +240,7 @@ export default function PlantAnalyticsDashboard() {
         </div>
 
         {/* 7 Interactive Category Tabs Navigation */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-thin scrollbar-thumb-slate-700">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-4 scrollbar-thin scrollbar-thumb-slate-700">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -249,7 +249,7 @@ export default function PlantAnalyticsDashboard() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 cursor-pointer border ${
+                className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 cursor-pointer border ${
                   isActive
                     ? 'bg-gradient-to-r from-[#1267D3] to-blue-700 text-white border-blue-400/50 shadow-lg shadow-blue-500/25 scale-[1.02]'
                     : 'bg-slate-800/70 text-slate-300 border-slate-700/80 hover:bg-slate-800 hover:text-white hover:border-slate-600'
@@ -282,7 +282,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Stat Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -309,10 +309,10 @@ export default function PlantAnalyticsDashboard() {
               </div>
 
               {/* Main Chart + Equipment Breakdown */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 {/* Fuel Trend Area Chart */}
-                <div className="lg:col-span-8 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-8 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-white font-english">
@@ -354,7 +354,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* Equipment Benchmark List */}
-                <div className="lg:col-span-4 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       Equipment Specific Fuel Saving
@@ -401,7 +401,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Stat Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -427,9 +427,9 @@ export default function PlantAnalyticsDashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 {/* Production Bar Chart */}
-                <div className="lg:col-span-8 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-8 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <h3 className="text-base sm:text-lg font-bold text-white font-english mb-1">
                     Monthly Production vs Target (Asphalt &amp; WMM Tonnage)
                   </h3>
@@ -454,7 +454,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* Radar Chart: Plant OEE Dimensions */}
-                <div className="lg:col-span-4 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       Plant OEE Multi-Axis Radar
@@ -496,7 +496,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Stat Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -522,10 +522,10 @@ export default function PlantAnalyticsDashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 {/* Horizontal Availability vs Utilization Bar */}
-                <div className="lg:col-span-7 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-7 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <h3 className="text-base sm:text-lg font-bold text-white font-english mb-1">
                     Equipment Category Availability % vs Utilization %
                   </h3>
@@ -550,7 +550,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* MTBF vs MTTR Trend Line Chart */}
-                <div className="lg:col-span-5 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-5 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       MTBF (Growth) &amp; MTTR (Reduction) Trend
@@ -594,7 +594,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Stat Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -620,10 +620,10 @@ export default function PlantAnalyticsDashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 {/* Cost Distribution Pie Chart */}
-                <div className="lg:col-span-5 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-5 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       Hourly Machine OpEx Cost Composition
@@ -669,7 +669,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* Cost per Ton Trend Area */}
-                <div className="lg:col-span-7 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-7 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <h3 className="text-base sm:text-lg font-bold text-white font-english mb-1">
                     Monthly Asphalt Production Cost / Ton (Actual vs Budget)
                   </h3>
@@ -713,7 +713,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Summary Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -740,10 +740,10 @@ export default function PlantAnalyticsDashboard() {
               </div>
 
               {/* Breakdown Pareto Table & Distribution */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 {/* RCA Pareto List */}
-                <div className="lg:col-span-8 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-8 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <h3 className="text-base sm:text-lg font-bold text-white font-english mb-1">
                     Root Cause Failure Analysis (RCA) &amp; Corrective Engineering Action
                   </h3>
@@ -779,7 +779,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* Maintenance Split Bar */}
-                <div className="lg:col-span-4 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       Maintenance Strategy Ratio
@@ -826,7 +826,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Stat Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -852,10 +852,10 @@ export default function PlantAnalyticsDashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 {/* Inventory Reduction Trend */}
-                <div className="lg:col-span-7 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-7 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <h3 className="text-base sm:text-lg font-bold text-white font-english mb-1">
                     Quarterly Inventory Rationalization &amp; Dead Stock Reduction
                   </h3>
@@ -880,7 +880,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* Spares Category Classification Table */}
-                <div className="lg:col-span-5 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-5 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       ABC / VED Inventory Classification
@@ -924,7 +924,7 @@ export default function PlantAnalyticsDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.35 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Stat Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -951,9 +951,9 @@ export default function PlantAnalyticsDashboard() {
               </div>
 
               {/* Total Cost of Ownership Curve */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
-                <div className="lg:col-span-8 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg">
+                <div className="lg:col-span-8 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg">
                   <h3 className="text-base sm:text-lg font-bold text-white font-english mb-1">
                     Total Cost of Ownership (TCO) &amp; Lifecycle Replacement Curve
                   </h3>
@@ -978,7 +978,7 @@ export default function PlantAnalyticsDashboard() {
                 </div>
 
                 {/* Engineering Life Guidance */}
-                <div className="lg:col-span-4 bg-slate-800/90 rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-lg flex flex-col justify-between">
+                <div className="lg:col-span-4 bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-700 shadow-lg flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-bold text-white mb-1 font-english">
                       Lifecycle Decision Matrix

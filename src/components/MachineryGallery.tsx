@@ -110,13 +110,13 @@ export default function MachineryGallery() {
     : machineryItems.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="machinery" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section id="machinery" className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header (Selected Target Element) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] border border-blue-200/80 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] border border-blue-200/80 text-xs font-bold uppercase tracking-wider mb-2">
               <HardHat className="w-3.5 h-3.5 text-[#1267D3]" />
               <span>Bridge Launching, Heavy Plant &amp; Fleet Operations</span>
             </div>
@@ -124,7 +124,7 @@ export default function MachineryGallery() {
               Heavy Machinery &amp; Plant Operations Gallery
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-              Real-world execution photos of <strong className="text-slate-900 font-semibold">Bridge &amp; Flyover Launching Girder Erection</strong>, <strong className="text-slate-900 font-semibold">Post-Tensioning Stress Work</strong>, <strong className="text-slate-900 font-semibold">I-Girder &amp; U-Girder Tandem Crane Placement</strong>, 160 TPH Asphalt Plants, Sensor Pavers, and Piling Rigs governed under 26+ years of P&amp;M leadership.
+              Field execution across <strong className="text-slate-900 font-semibold">Bridge Launching Girder Erection</strong>, <strong className="text-slate-900 font-semibold">Post-Tensioning Stress Work</strong>, <strong className="text-slate-900 font-semibold">I &amp; U-Girder Tandem Lifts</strong>, Asphalt Plants, Sensor Pavers, and Piling Rigs under turnkey safety and PMS controls.
             </p>
 
             {/* Quick Domain Highlights Chips */}
@@ -164,11 +164,11 @@ export default function MachineryGallery() {
         </div>
 
         {/* Machinery Grid with Rich SEO Figures */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {filteredItems.map((item) => (
             <article
               key={item.id}
-              className="bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:border-slate-300 transition-all flex flex-col group"
+              className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:border-slate-300 transition-all flex flex-col group"
             >
               {/* Photo Container */}
               <div className="relative aspect-[16/10] overflow-hidden bg-slate-900 cursor-pointer" onClick={() => setActiveImageModal(item)}>
@@ -198,23 +198,23 @@ export default function MachineryGallery() {
               </div>
 
               {/* Machinery Details */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="text-[11px] font-mono text-[#1267D3] font-bold uppercase tracking-wider mb-1">
                     {item.location}
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#1267D3] transition-colors leading-snug mb-2 font-english">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#1267D3] transition-colors leading-snug mb-1.5 font-english">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Spec Badges */}
-                <div className="pt-4 border-t border-slate-200">
+                <div className="pt-3 border-t border-slate-200">
                   <div className="flex items-center gap-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
                     <Wrench className="w-3.5 h-3.5 text-[#1267D3]" />
                     <span>Technical Highlights:</span>
@@ -237,7 +237,7 @@ export default function MachineryGallery() {
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="mt-12 p-6 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-5 p-4 sm:p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-bold">
               P&amp;M
@@ -247,7 +247,7 @@ export default function MachineryGallery() {
                 Require Equipment Inspection, PMS Setup or Plant Commissioning?
               </h4>
               <p className="text-xs text-slate-300">
-                Consult with 26+ years experienced Senior P&amp;M Specialist Sanjib.
+                Schedule a technical fleet review, PMS audit, or plant commissioning consultation.
               </p>
             </div>
           </div>

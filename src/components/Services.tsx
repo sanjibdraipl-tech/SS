@@ -29,7 +29,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section id="services" className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -38,22 +38,22 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-8"
+          className="text-center max-w-3xl mx-auto mb-5"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>Consulting, Digital Engineering &amp; Creative Solutions</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 font-english">
             Specialized Professional Services
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             From heavy plant management and predictive reliability to custom website development, graphic design, and technical video production.
           </p>
         </motion.div>
 
         {/* Services Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {SERVICES_LIST.map((service, sIndex) => (
             <motion.div
               key={service.id}
@@ -61,38 +61,38 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: sIndex * 0.08 }}
-              className="relative bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200 hover:border-[#1267D3]/60 hover:bg-white hover:shadow-xl transition-all flex flex-col justify-between group"
+              className="relative bg-slate-50/80 rounded-2xl p-5 border border-slate-200 hover:border-[#1267D3]/60 hover:bg-white hover:shadow-xl transition-all flex flex-col justify-between group"
             >
               <div>
                 {/* Top Number & Icon */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-white shadow-xs border border-slate-200/80 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="flex items-center justify-between mb-3.5">
+                  <div className="w-12 h-12 rounded-xl bg-white shadow-xs border border-slate-200/80 flex items-center justify-center group-hover:scale-105 transition-transform">
                     {getServiceIcon(service.iconName)}
                   </div>
-                  <span className="text-3xl font-extrabold font-mono text-slate-300 group-hover:text-blue-300 transition-colors">
+                  <span className="text-2xl font-extrabold font-mono text-slate-300 group-hover:text-blue-300 transition-colors">
                     {service.number}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold text-slate-900 mb-1 group-hover:text-[#1267D3] transition-colors">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1 group-hover:text-[#1267D3] transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-4">
+                <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-2.5">
                   {service.subtitle}
                 </p>
 
                 {/* Description */}
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                   {service.description}
                 </p>
 
                 {/* Key Deliverables Bullet Points */}
-                <div className="space-y-2 mb-6">
+                <div className="space-y-1.5 mb-4">
                   <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">
                     Core Focus &amp; Deliverables:
                   </span>
-                  <ul className="space-y-1.5 text-xs text-slate-700">
+                  <ul className="space-y-1 text-xs text-slate-700">
                     {service.deliverables.slice(0, 4).map((del, dIdx) => (
                       <li key={dIdx} className="flex items-start gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#1267D3] mt-1.5 shrink-0" />
@@ -104,7 +104,7 @@ export default function Services() {
               </div>
 
               {/* Action buttons */}
-              <div className="pt-5 border-t border-slate-200/80 flex items-center justify-between">
+              <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => setSelectedService(service)}

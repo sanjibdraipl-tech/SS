@@ -64,7 +64,7 @@ export default function CreativeDesignStudio() {
   }, [isPlayingVideo]);
 
   return (
-    <section id="design-studio" className="py-10 md:py-12 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden border-b border-slate-800">
+    <section id="design-studio" className="py-5 md:py-7 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden border-b border-slate-800">
       
       {/* Subtle Background Glows */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#1267D3]/15 rounded-full blur-3xl pointer-events-none" />
@@ -78,9 +78,9 @@ export default function CreativeDesignStudio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-8"
+          className="text-center max-w-3xl mx-auto mb-5"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-900/60 border border-blue-500/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/60 border border-blue-500/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-2.5 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
             <span>Digital Creative, Media &amp; Engineering Studio</span>
           </div>
@@ -89,12 +89,12 @@ export default function CreativeDesignStudio() {
             Website Design, AI Image Graphics &amp; Video Production
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">
             Specialized digital design and video engineering powered by <strong className="text-amber-400">Engineering Digital Technique</strong>. From bespoke web apps and industrial 3D schematics to high-impact technical video tutorials.
           </p>
 
           {/* Interactive Mode Switcher Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mt-8 p-1.5 bg-slate-800/80 backdrop-blur-md rounded-2xl border border-slate-700 max-w-xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-1.5 mt-4 p-1.5 bg-slate-800/80 backdrop-blur-md rounded-2xl border border-slate-700 max-w-xl mx-auto">
             <button
               type="button"
               onClick={() => setActiveTab('web')}
@@ -145,7 +145,7 @@ export default function CreativeDesignStudio() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
             >
               {/* Left Column: Visual Showcase */}
               <div className="lg:col-span-7">
@@ -189,7 +189,7 @@ export default function CreativeDesignStudio() {
               </div>
 
               {/* Right Column: Web Design Capabilities & Tech */}
-              <div className="lg:col-span-5 space-y-6">
+              <div className="lg:col-span-5 space-y-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-bold uppercase tracking-wider mb-2">
                     <Code2 className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ export default function CreativeDesignStudio() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
             >
               {/* Left Column: Visual Artwork Canvas */}
               <div className="lg:col-span-7">
@@ -286,7 +286,7 @@ export default function CreativeDesignStudio() {
               </div>
 
               {/* Right Column: Graphic Design Scope */}
-              <div className="lg:col-span-5 space-y-6">
+              <div className="lg:col-span-5 space-y-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-bold uppercase tracking-wider mb-2">
                     <Palette className="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ export default function CreativeDesignStudio() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
             >
               {/* Left Column: Interactive Video Editor Player */}
               <div className="lg:col-span-7">
@@ -471,7 +471,7 @@ export default function CreativeDesignStudio() {
               </div>
 
               {/* Right Column: Video Production Services */}
-              <div className="lg:col-span-5 space-y-6">
+              <div className="lg:col-span-5 space-y-4">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold uppercase tracking-wider mb-2">
                     <Video className="w-3.5 h-3.5" />

@@ -7,31 +7,31 @@ export default function CaseStudies() {
   const currentCase = CASE_STUDIES_DATA[activeTab];
 
   return (
-    <section id="case-studies" className="py-10 md:py-12 bg-slate-50 relative border-b border-slate-200">
+    <section id="case-studies" className="py-5 md:py-7 bg-slate-50 relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2">
             <Activity className="w-3.5 h-3.5" />
             <span>Problem-Solving Frameworks</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 font-english">
             P&amp;M Engineering Case Studies
           </h2>
-          <p className="text-base text-slate-600">
+          <p className="text-sm sm:text-base text-slate-600">
             Real-world step-by-step resolution frameworks across root cause failure analysis, plant erection, spare optimization, and digital reporting.
           </p>
         </div>
 
         {/* Tab Buttons (Horizontal scroll on mobile) */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar">
           {CASE_STUDIES_DATA.map((cs, idx) => (
             <button
               key={cs.id}
               type="button"
               onClick={() => setActiveTab(idx)}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
                 activeTab === idx
                   ? 'bg-[#1267D3] text-white shadow-md shadow-blue-500/20'
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -44,10 +44,10 @@ export default function CaseStudies() {
         </div>
 
         {/* Active Case Study Detail Box */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
           
           {/* Case Header Strip */}
-          <div className="p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-[#1267D3] text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-slate-800 to-[#1267D3] text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#E8B735] text-slate-950 uppercase tracking-wider">
@@ -88,13 +88,13 @@ export default function CaseStudies() {
           </div>
 
           {/* 6-Step Implementation Flow */}
-          <div className="p-6 sm:p-8">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-6 flex items-center gap-2">
+          <div className="p-4 sm:p-5">
+            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3.5 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#1267D3]" />
               <span>Step-by-Step Resolution Architecture:</span>
             </h4>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-4">
               {currentCase.steps.map((st, sIdx) => (
                 <div
                   key={sIdx}

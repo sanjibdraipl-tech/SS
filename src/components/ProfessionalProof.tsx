@@ -33,34 +33,34 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
   ];
 
   return (
-    <section id="proof" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section id="proof" className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2">
             <Award className="w-3.5 h-3.5" />
             <span>Authority &amp; Track Record</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 font-english">
             Experience &amp; Professional Proof
           </h2>
-          <p className="text-base text-slate-600">
-            26+ years of verified on-site field leadership, multi-sector infrastructure delivery, and deep technological mastery.
+          <p className="text-sm sm:text-base text-slate-600">
+            Field-proven infrastructure leadership, multi-sector fleet execution, and enterprise P&amp;M software mastery.
           </p>
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
           {stats.map((stat, idx) => (
             <div
               key={idx}
-              className="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200 text-center hover:border-[#1267D3]/60 hover:bg-blue-50/40 transition-all group"
+              className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 text-center hover:border-[#1267D3]/60 hover:bg-blue-50/40 transition-all group"
             >
-              <span className="block text-3xl sm:text-4xl font-extrabold text-[#1267D3] tracking-tight mb-2 group-hover:scale-105 transition-transform">
+              <span className="block text-2xl sm:text-3xl font-extrabold text-[#1267D3] tracking-tight mb-1 group-hover:scale-105 transition-transform">
                 {stat.num}
               </span>
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-0.5">
                 {stat.label}
               </h3>
               <p className="text-xs text-slate-500 font-medium">
@@ -71,25 +71,22 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
         </div>
 
         {/* Verified Capability Standards Grid */}
-        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0B132B] rounded-3xl p-7 sm:p-10 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-slate-800">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-[#0B132B] rounded-2xl p-5 sm:p-6 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-5 border border-slate-800">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
               <ShieldCheck className="w-4 h-4" />
-              <span>Verified Professional Standard</span>
+              <span>Executive Summary &amp; Credentials</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 font-english">
-              Verified Executive P&amp;M Leadership Profile
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2.5 font-english">
+              P&amp;M Site Leadership &amp; Corporate Advisory
             </h3>
             {/* Selected Focus Element: Enhanced Executive Verification Callout */}
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-5 p-4 sm:p-5 rounded-2xl bg-slate-800/80 border border-slate-700/80 shadow-inner backdrop-blur-xs">
-              <span className="font-bold text-amber-300 block text-sm sm:text-base mb-1.5 font-english">
-                Verified Executive Track Record &amp; Technical Credentials
-              </span>
-              Comprehensive field-verified career history steering multi-crore infrastructure projects as <strong className="text-white font-semibold">Head of P&amp;M at Site</strong> and <strong className="text-white font-semibold">Corporate Advisory</strong>. Mastery over large-scale <strong className="text-amber-200 font-semibold">Machine Fleet Handling</strong> (Asphalt &amp; Concrete Plants, Crushers, Sensor Pavers, Piling Rigs, Heavy Cranes) coupled with certified <strong className="text-blue-300 font-semibold">Software Credentials</strong> (SAP PM, Power BI, ERP Nway, Power Query ETL, and AI Telematics).
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4 p-3.5 sm:p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 shadow-inner backdrop-blur-xs">
+              Field-proven track record steering multi-crore infrastructure packages as <strong className="text-white font-semibold">Head of P&amp;M at Site</strong> and <strong className="text-white font-semibold">Corporate Advisory</strong> — combining large-scale <strong className="text-amber-200 font-semibold">Heavy Fleet Handling</strong> (Asphalt &amp; Concrete Plants, Crushers, Sensor Pavers, Piling Rigs, Cranes) with <strong className="text-blue-300 font-semibold">SAP S/4HANA (RISE), Nway ERP, Power BI &amp; AI Telematics</strong>.
             </p>
 
             {/* Quick Interactive Credentials Pills */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap gap-2 mb-4">
               <span className="px-3 py-1 rounded-lg bg-blue-500/10 border border-blue-400/30 text-blue-300 text-[11px] font-semibold flex items-center gap-1.5">
                 <ShieldCheck className="w-3 h-3 text-blue-400" />
                 <span>Head of P&amp;M / AGM / Advisory</span>
@@ -107,7 +104,7 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>26+ Years Field P&amp;M Leadership</span>
+                <span>Site Head &amp; Corporate P&amp;M Advisory</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -155,10 +152,10 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
 
         {/* Interactive Detailed Credentials Dossier Panel */}
         {isDossierOpen && (
-          <div className="mt-8 bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-800 text-white shadow-2xl animate-in fade-in duration-300">
+          <div className="mt-5 bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-800 text-white shadow-2xl animate-in fade-in duration-300">
             
             {/* Dossier Header & Tabs */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-wider mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -211,7 +208,7 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
             </div>
 
             {/* Dossier Content Area */}
-            <div className="mt-6">
+            <div className="mt-4">
               
               {/* TAB 1: CAREER HISTORY & ROLES */}
               {activeDossierTab === 'career' && (

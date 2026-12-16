@@ -27,12 +27,12 @@ export default function KpiCalculator() {
   const availabilityNum = parseFloat(availabilityPercent);
 
   return (
-    <section className="py-10 md:py-12 bg-white relative border-b border-slate-200">
+    <section className="py-5 md:py-7 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-7">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2">
+        <div className="text-center max-w-3xl mx-auto mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-1.5">
             <Calculator className="w-3.5 h-3.5" />
             <span>Interactive P&amp;M Reliability Tool</span>
           </div>
@@ -44,7 +44,7 @@ export default function KpiCalculator() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
           
           {/* Left: Input Controls */}
           <div className="lg:col-span-7 space-y-4">
@@ -170,7 +170,7 @@ export default function KpiCalculator() {
           </div>
 
           {/* Right: Calculated Metrics Display */}
-          <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
