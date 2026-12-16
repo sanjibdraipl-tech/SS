@@ -79,7 +79,7 @@ const QUICK_PROMPTS = [
   'क्या आप मेरी बात सुन सकते हैं?',
   'Can you hear my voice?',
   'আমার CAT 323D3 excavator-এর track roller কেন damage হচ্ছে?',
-  'Tell me about Sanjib’s 26+ years P&M experience',
+  'Explain SAP S/4HANA RISE PM & Nway ERP P&M workflow',
 ];
 
 const STATE_BADGE_STYLES: Record<LiveState, string> = {

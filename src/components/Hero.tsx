@@ -14,7 +14,7 @@ interface HeroProps {
 export default function Hero({}: HeroProps) {
 
   return (
-    <section id="home" className="relative bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white pt-8 pb-16 md:pt-14 md:pb-24 border-b border-slate-800 overflow-hidden">
+    <section id="home" className="relative bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white pt-6 pb-10 md:pt-8 md:pb-12 border-b border-slate-800 overflow-hidden">
       
       {/* AI App Ambient Background Glows & Patterns */}
       <div className="absolute inset-0 bg-dark-grid-pattern opacity-30 pointer-events-none" />
@@ -186,7 +186,7 @@ export default function Hero({}: HeroProps) {
         </div>
 
         {/* Trust Strip / Stats Ribbon */}
-        <div className="mt-12 pt-8 border-t border-slate-800">
+        <div className="mt-8 pt-6 border-t border-slate-800">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {HERO_TRUST_ITEMS.map((item, idx) => (
               <motion.div

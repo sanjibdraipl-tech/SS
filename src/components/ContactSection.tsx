@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react';
-import { MapPin, Phone, Mail, MessageCircle, Send, CheckCircle2, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
+import { Mail, MessageCircle, Send, CheckCircle2 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolioData';
 
 export default function ContactSection() {
@@ -48,16 +48,16 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24 bg-white relative border-b border-slate-200">
+    <section id="contact" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
             <Mail className="w-3.5 h-3.5" />
             <span>Connect &amp; Inquire</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3 font-english">
             Let's Discuss Your P&amp;M Requirement
           </h2>
           <p className="text-base text-slate-600">
@@ -65,117 +65,9 @@ export default function ContactSection() {
           </p>
         </div>
 
-        {/* Desktop: 2-column, Mobile: Contact details first, then form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          
-          {/* Left Column: Direct Contact Details & Authority */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            <div className="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-6">
-              <h3 className="text-lg font-bold text-slate-900 pb-3 border-b border-slate-200">
-                Direct Contact Information
-              </h3>
-
-              {/* Location */}
-              <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-100/80 text-[#1267D3] flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                    Location &amp; Base
-                  </span>
-                  <p className="text-sm font-bold text-slate-800">
-                    KOLKATA - 700102
-                  </p>
-                  <p className="text-xs text-slate-600">
-                    West Bengal, India
-                  </p>
-                </div>
-              </div>
-
-              {/* Phone / WhatsApp */}
-              <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                    Mobile &amp; WhatsApp Direct
-                  </span>
-                  <a
-                    href={`tel:${CONTACT_INFO.rawPhone}`}
-                    className="text-sm font-bold text-slate-900 hover:text-[#1267D3] block"
-                  >
-                    {CONTACT_INFO.phone}
-                  </a>
-                  <a
-                    href={CONTACT_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold text-emerald-700 hover:underline inline-flex items-center gap-1 mt-0.5"
-                  >
-                    <span>Click to open WhatsApp chat</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Emails */}
-              <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-[#4B2E9B] flex items-center justify-center shrink-0 mt-0.5">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                    Official Email Addresses
-                  </span>
-                  <a
-                    href={`mailto:${CONTACT_INFO.emails[0]}`}
-                    className="text-xs font-bold text-slate-800 hover:text-[#1267D3] block"
-                  >
-                    {CONTACT_INFO.emails[0]}
-                  </a>
-                  <a
-                    href={`mailto:${CONTACT_INFO.emails[1]}`}
-                    className="text-xs font-bold text-slate-800 hover:text-[#1267D3] block mt-0.5"
-                  >
-                    {CONTACT_INFO.emails[1]}
-                  </a>
-                </div>
-              </div>
-
-              {/* Quick Response Notice */}
-              <div className="pt-3 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-600">
-                <Clock className="w-4 h-4 text-slate-400" />
-                <span>Prompt Response Guaranteed within 24 Hours</span>
-              </div>
-            </div>
-
-            {/* Direct Quick WhatsApp Banner */}
-            <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-3xl p-6 text-white shadow-lg flex items-center justify-between gap-4">
-              <div>
-                <h4 className="text-base font-bold text-white">Instant WhatsApp Inquiry</h4>
-                <p className="text-xs text-emerald-100 mt-0.5">
-                  Connect for quick technical advice or interview scheduling.
-                </p>
-              </div>
-              <a
-                href={CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-xs shrink-0 hover:bg-emerald-50 transition-colors flex items-center gap-1.5 shadow-sm"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-700" />
-                <span>Chat Now</span>
-              </a>
-            </div>
-
-          </div>
-
-          {/* Right Column: Structured Inquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        {/* Single-Column Balanced Inquiry Form + Instant WhatsApp Bar (Direct Contact Information Box removed) */}
+        <div className="max-w-4xl mx-auto space-y-5">
+          <div className="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
               
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
@@ -332,9 +224,26 @@ export default function ContactSection() {
                 </form>
               )}
 
-            </div>
           </div>
 
+          {/* Direct Quick WhatsApp Banner */}
+          <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 className="text-base font-bold text-white">Instant WhatsApp Inquiry</h4>
+              <p className="text-xs text-emerald-100 mt-0.5">
+                Connect for quick technical advice or interview scheduling.
+              </p>
+            </div>
+            <a
+              href={CONTACT_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-xs shrink-0 hover:bg-emerald-50 transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm"
+            >
+              <MessageCircle className="w-4 h-4 text-emerald-700" />
+              <span>Chat Now</span>
+            </a>
+          </div>
         </div>
 
       </div>

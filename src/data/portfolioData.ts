@@ -170,16 +170,16 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: 'srv-4',
     number: '04',
     title: 'P&M Digitalization & AI Workflows',
-    subtitle: 'SAP PM, Power BI Dashboards & Automated Alerts',
-    description: 'Transforming traditional manual logbook management into a high-visibility, data-driven operation using SAP PM, Advanced Excel, Power BI interactive dashboards, and AI automation.',
+    subtitle: 'SAP S/4HANA (RISE), Nway ERP, Power BI & Automated Alerts',
+    description: 'Transforming traditional manual logbook management into a high-visibility, data-driven operation using SAP S/4HANA PM (RISE), Nway ERP, Power BI star-schema dashboards, and AI automation.',
     deliverables: [
-      'SAP PM / ERP Equipment Master, Functional Location & Work Order Setup',
-      'Custom Power BI Interactive P&M Availability & Cost Dashboards',
-      'Advanced Excel Automated Data Pipeline with Power Query ETL',
-      'AI-Assisted Breakdown Analysis & Structured Diagnostic Prompts',
-      'Automated WhatsApp & Email Alert Triggers for Due PMS & Spares',
+      'SAP S/4HANA PM / SAP RISE Workflows (PM02–PM99, ERN Fiori Governance & KO88)',
+      'Nway ERP P&M Setup (Equipment Master, Daily HMR Logs, MR/MIN, Fuel Dip & P&L)',
+      'Custom Power BI Interactive Fleet Availability, Utilization & Unit-Cost Dashboards',
+      'Advanced Excel Automated ETL Pipeline with Zero-Drift DAX / Power Query Models',
+      'Automated WhatsApp & Email Alert Triggers for BD > 8h & Diesel Variance > 10%',
     ],
-    scopePoints: ['ERP Workflow Design', 'Real-Time KPI Tracking', 'Automated Maintenance Alerts'],
+    scopePoints: ['SAP RISE & Nway ERP Architecture', 'Real-Time KPI Tracking', 'Automated Maintenance Alerts'],
     targetAudience: 'Executive Leadership, Head Office P&M Directors & Digital Transformation Teams',
     iconName: 'BarChart3',
   },
@@ -481,12 +481,12 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
 export const TOOLS_CATEGORIES: ToolCategory[] = [
   {
     category: 'ERP & Enterprise Asset Systems',
-    description: 'Core enterprise software for asset masters, maintenance scheduling, and materials governance.',
+    description: 'Core enterprise software for SAP S/4HANA RISE asset lifecycles, Nway ERP machinery accounting, and WBS cost governance.',
     tools: [
-      { name: 'SAP PM (Plant Maintenance)', role: 'Work Orders, Functional Locations & Notifications', level: 'Advanced' },
-      { name: 'SAP HANA / SAP RISE', role: 'Enterprise Asset Lifecycle & Resource Logistics', level: 'Proficient' },
-      { name: 'ERP Nway', role: 'Construction Project Machinery & Material Accounting', level: 'Proficient' },
-      { name: 'Custom ERP Workflows', role: 'Logbook Ingestion & Daily Machinery Log Entries', level: 'Specialist' },
+      { name: 'SAP S/4HANA PM & SAP RISE', role: 'Orders PM02–PM99, IW31/IW21, MIGO 261, KO88 & ERN Fiori', level: 'Advanced' },
+      { name: 'SAP PM Scheduling & QM', role: 'IP11/IP41 Hour-Meter Plans (IK11), IE4N Tyres & QA32 Calibration', level: 'Proficient' },
+      { name: 'Nway ERP (P&M Module)', role: 'Job Cards, MR/MIN Spares, Fuel Dip Reconciliation & Asset P&L', level: 'Proficient' },
+      { name: 'Cross-System ERP Integration', role: 'SAP RISE & Nway Field Mapping to Power BI Star Schema', level: 'Specialist' },
     ],
   },
   {
@@ -615,8 +615,8 @@ export const FAQS_DATA: FaqItem[] = [
   {
     id: 'faq-6',
     category: 'ERP & SAP PM',
-    question: 'How does SAP PM help Plant & Machinery operations on multi-site projects?',
-    answer: 'SAP PM organizes every machine into a structured Equipment Master linked to Functional Locations. It tracks maintenance notifications, automatically generates preventive work orders based on runtime hours, manages spare part reservations, and logs historical repair costs. This creates an auditable record of each machine’s total cost of ownership (TCO) and prevents missed service milestones.',
+    question: 'How do SAP S/4HANA (SAP RISE) and Nway ERP improve P&M governance across sites?',
+    answer: 'SAP S/4HANA PM (under SAP RISE) structures every asset under a unique Equipment Master with automated hour-meter preventive plans (PM03 via IP11/IP41/IK11), breakdown orders (M2/PM02), outside vendor processing (PM03/ME21N/ML81N), serialised tyre/battery tracking (PM07/IE4N), monthly own/hired consumption orders (PM98/PM99), and 7-screen Equipment Requisition (ERN) governance settled to Project WBS (KO88). In parallel, Nway ERP streamlines daily HMR logbooks, P1/P2/P3 breakdown SLAs, MR/MIN FIFO spare issues, fuel dip variance audits, and asset-level monthly P&L.',
   },
   {
     id: 'faq-7',

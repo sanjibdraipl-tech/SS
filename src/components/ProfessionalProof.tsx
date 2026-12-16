@@ -33,11 +33,11 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
   ];
 
   return (
-    <section id="proof" className="py-16 md:py-24 bg-white relative border-b border-slate-200">
+    <section id="proof" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3">
             <Award className="w-3.5 h-3.5" />
             <span>Authority &amp; Track Record</span>
@@ -51,7 +51,7 @@ export default function ProfessionalProof({ onOpenCvModal }: ProofProps) {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
           {stats.map((stat, idx) => (
             <div
               key={idx}

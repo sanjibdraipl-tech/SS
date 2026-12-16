@@ -3,7 +3,7 @@ import { CONTACT_INFO } from '../data/portfolioData';
 
 export default function FinalCTA() {
   return (
-    <section className="py-16 md:py-20 bg-gradient-to-br from-slate-900 via-slate-900 to-[#0B132B] text-white relative overflow-hidden border-b border-slate-800">
+    <section className="py-10 md:py-12 bg-gradient-to-br from-slate-900 via-slate-900 to-[#0B132B] text-white relative overflow-hidden border-b border-slate-800">
       
       {/* Decorative Blur Circles */}
       <div className="absolute top-0 left-1/4 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />

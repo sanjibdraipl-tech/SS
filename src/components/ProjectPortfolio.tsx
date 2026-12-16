@@ -44,11 +44,11 @@ export default function ProjectPortfolio() {
     : PROJECTS_DATA.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-16 md:py-24 bg-slate-50 relative border-b border-slate-200">
+    <section id="projects" className="py-10 md:py-12 bg-slate-50 relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
               <ShieldCheck className="w-3.5 h-3.5" />

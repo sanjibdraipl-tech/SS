@@ -99,7 +99,7 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
   };
 
   return (
-    <section id="expertise" className="py-16 md:py-24 bg-white relative border-b border-slate-200">
+    <section id="expertise" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -108,7 +108,7 @@ export default function Expertise({ onSelectExpertise }: ExpertiseProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-14"
+          className="text-center max-w-3xl mx-auto mb-8"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />

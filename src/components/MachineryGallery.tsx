@@ -110,11 +110,11 @@ export default function MachineryGallery() {
     : machineryItems.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="machinery" className="py-16 md:py-24 bg-white relative border-b border-slate-200">
+    <section id="machinery" className="py-10 md:py-12 bg-white relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header (Selected Target Element) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1267D3] border border-blue-200/80 text-xs font-bold uppercase tracking-wider mb-3">
               <HardHat className="w-3.5 h-3.5 text-[#1267D3]" />

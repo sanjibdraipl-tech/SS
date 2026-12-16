@@ -196,7 +196,7 @@ export default function PlantAnalyticsDashboard() {
   ];
 
   return (
-    <section id="analytics" className="py-16 md:py-24 bg-slate-900 text-white relative border-b border-slate-800 overflow-hidden">
+    <section id="analytics" className="py-10 md:py-12 bg-slate-900 text-white relative border-b border-slate-800 overflow-hidden">
       
       {/* Ambient Grid Glows */}
       <div className="absolute inset-0 bg-dark-grid-pattern opacity-25 pointer-events-none" />
@@ -206,7 +206,7 @@ export default function PlantAnalyticsDashboard() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-6 border-b border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7 pb-5 border-b border-slate-800">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3 border border-blue-500/20">
               <Activity className="w-3.5 h-3.5 text-amber-400" />

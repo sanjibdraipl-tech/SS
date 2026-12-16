@@ -64,7 +64,7 @@ export default function CreativeDesignStudio() {
   }, [isPlayingVideo]);
 
   return (
-    <section id="design-studio" className="py-16 md:py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden border-b border-slate-800">
+    <section id="design-studio" className="py-10 md:py-12 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden border-b border-slate-800">
       
       {/* Subtle Background Glows */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#1267D3]/15 rounded-full blur-3xl pointer-events-none" />
@@ -78,7 +78,7 @@ export default function CreativeDesignStudio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-8"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-900/60 border border-blue-500/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />

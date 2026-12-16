@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { ArrowRight, Sparkles, Database, FileSpreadsheet, Server, PieChart, CheckCircle2, Maximize2, X, Activity, Cpu, BarChart3, Layers } from 'lucide-react';
 import { TRANSFORMATION_STEPS } from '../data/portfolioData';
 import pmDashboardImg from '../assets/images/pm_digitalization_dash_1787591762917.jpg';
+import ErpIntegrationHub from './ErpIntegrationHub';
 
 export default function DigitalTransformation() {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const techChips = ['SAP PM', 'SAP HANA', 'SAP RISE', 'ERP Nway', 'Advanced Excel', 'Power BI Dashboards', 'ChatGPT / Gemini AI', 'n8n Automation', 'Fleet Telematics IoT'];
+  const techChips = ['SAP S/4HANA PM', 'SAP RISE', 'Nway ERP (P&M)', 'Power BI & DAX', 'Advanced Excel ETL', 'Gemini & AI Diagnostics', 'n8n / Power Automate', 'Fleet Telematics IoT'];
 
   const getStepIcon = (name: string) => {
     switch (name) {
@@ -27,7 +28,7 @@ export default function DigitalTransformation() {
   };
 
   return (
-    <section id="digitalization" className="py-16 md:py-24 bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white relative overflow-hidden border-b border-slate-800">
+    <section id="digitalization" className="py-10 md:py-12 bg-gradient-to-b from-slate-900 via-slate-900 to-[#0B132B] text-white relative overflow-hidden border-b border-slate-800">
       
       {/* AI App Ambient Background Glows */}
       <div className="absolute inset-0 bg-dark-grid-pattern opacity-30 pointer-events-none" />
@@ -37,21 +38,21 @@ export default function DigitalTransformation() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-7">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold uppercase tracking-wider mb-3 border border-white/15">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Digitalization &amp; AI Edge</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4 font-english">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3 font-english">
             From Traditional P&amp;M to Digital &amp; AI-Enabled P&amp;M
           </h2>
           <p className="text-base text-slate-300 leading-relaxed">
-            Replacing paper logbooks and reactive breakdowns with structured SAP PM workflows, automated Power BI analytics, and AI-assisted predictive maintenance.
+            Replacing paper logbooks and reactive breakdowns with structured SAP S/4HANA (SAP RISE) &amp; Nway ERP workflows, automated Power BI analytics, and AI-assisted predictive maintenance.
           </p>
         </div>
 
         {/* Tech Chips Ribbon */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12 max-w-4xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-4xl mx-auto">
           {techChips.map((tech, idx) => (
             <span
               key={idx}
@@ -63,7 +64,7 @@ export default function DigitalTransformation() {
         </div>
 
         {/* High Impact Digital Dashboard Visual Card */}
-        <div className="mb-14 bg-slate-800/90 rounded-3xl p-5 sm:p-8 border border-slate-700/90 shadow-2xl backdrop-blur-md">
+        <div className="mb-10 bg-slate-800/90 rounded-3xl p-5 sm:p-8 border border-slate-700/90 shadow-2xl backdrop-blur-md">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-700">
             <div>
               <div className="flex items-center gap-2.5">
@@ -213,14 +214,17 @@ export default function DigitalTransformation() {
           ))}
         </div>
 
+        {/* Interactive SAP S/4HANA RISE, Nway ERP & ERN Process Hub */}
+        <ErpIntegrationHub />
+
         {/* Bottom Banner */}
-        <div className="bg-gradient-to-r from-[#1267D3]/20 via-[#4B2E9B]/30 to-amber-500/10 rounded-2xl p-6 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div className="mt-10 bg-gradient-to-r from-[#1267D3]/20 via-[#4B2E9B]/30 to-amber-500/10 rounded-2xl p-6 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div>
             <h4 className="text-base sm:text-lg font-bold text-white">
               Ready to modernize your project's Plant &amp; Machinery reporting?
             </h4>
             <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-              Let us design custom SAP PM master data and live Power BI dashboards for your fleet.
+              Let us design custom SAP S/4HANA RISE / Nway ERP master data and live Power BI dashboards for your fleet.
             </p>
           </div>
           <a

@@ -1,6 +1,6 @@
 import { useRef, ChangeEvent } from 'react';
-import { Check, ArrowRight, Award, ShieldCheck, Briefcase, Camera, HardHat, Cog, Cpu } from 'lucide-react';
-import { ABOUT_HIGHLIGHTS, CONTACT_INFO } from '../data/portfolioData';
+import { Check, ArrowRight, Award, ShieldCheck, Briefcase, Camera } from 'lucide-react';
+import { CONTACT_INFO } from '../data/portfolioData';
 import EngineeringLogo from './EngineeringLogo';
 
 const SANJIB_PORTRAIT_DEFAULT = '/assets/aistudio/Sanjib_Sarkar_ba7512e2.png';
@@ -29,12 +29,12 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
   };
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-slate-50 relative border-b border-slate-200">
+    <section id="about" className="py-6 md:py-8 bg-slate-50 relative border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header Tag */}
-        <div className="flex flex-col items-start mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-2 border border-blue-100">
+        <div className="flex flex-col items-start mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 text-[#1267D3] text-xs font-bold uppercase tracking-wider mb-1.5 border border-blue-100">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Executive Profile &amp; Background</span>
           </div>
@@ -43,19 +43,16 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          {/* Left Column: Visual Profile, Photo & Badges */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#1267D3] rounded-3xl p-6 sm:p-7 text-white shadow-xl overflow-hidden border border-slate-700/60">
-              
-              {/* Background Ambient Glow */}
-              <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-[#4B2E9B]/40 rounded-full blur-2xl pointer-events-none" />
+        <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#1267D3] rounded-3xl p-5 sm:p-6 lg:p-7 text-white shadow-xl overflow-hidden border border-slate-700/60">
+          {/* Background Ambient Glow */}
+          <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-[#4B2E9B]/40 rounded-full blur-3xl pointer-events-none" />
 
-              {/* Sanjib Photo in About Card */}
-              <div className="flex items-center gap-4 mb-6">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Identity & Metrics inside Blue Block */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="flex items-center gap-4">
                 <div className="relative group/photo shrink-0">
-                  <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border-2 border-[#E8B735] shadow-md bg-white">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#E8B735] shadow-md bg-white">
                     <img
                       src={currentPhoto}
                       alt="Sanjib Sarkar - Construction P&M Specialist Photo"
@@ -82,11 +79,9 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
                 </div>
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-xl font-extrabold text-white leading-tight font-english">
-                      SANJIB SARKAR
-                    </h3>
-                  </div>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight font-english">
+                    SANJIB SARKAR
+                  </h3>
                   <div className="flex items-center gap-1.5 mt-1">
                     <EngineeringLogo size="sm" />
                     <p className="text-xs text-blue-200 font-bold">
@@ -94,114 +89,92 @@ export default function About({ onOpenCvModal, userPhoto, onPhotoUpload }: About
                     </p>
                   </div>
                   <p className="text-[11px] text-slate-300 font-mono mt-1">
-                    26+ Yrs Professional Execution &bull; {CONTACT_INFO.city}
+                    26+ Yrs Execution &bull; {CONTACT_INFO.city}
                   </p>
                 </div>
               </div>
 
-              {/* Journey Milestones Timeline Box */}
-              <div className="bg-white/10 backdrop-blur-xs rounded-xl p-4 border border-white/15 mb-5 text-xs space-y-2">
-                <div className="flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider text-[11px]">
-                  <Briefcase className="w-3.5 h-3.5" />
-                  <span>26+ Years Industry Progression</span>
-                </div>
-                <p className="text-slate-200 text-xs leading-relaxed">
-                  Field Mechanical Operations &rarr; Turnkey Plant Erection &amp; Commissioning &rarr; Multi-Site Fleet Leadership &rarr; SAP PM &amp; ERP Digitalization &rarr; Power BI &amp; AI-Driven Predictive Maintenance.
-                </p>
-              </div>
-
               {/* Quick Metrics */}
               <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="bg-black/25 rounded-xl p-3 border border-white/10">
-                  <span className="block text-2xl font-extrabold text-[#E8B735]">26+</span>
+                <div className="bg-black/25 rounded-xl p-3.5 border border-white/10">
+                  <span className="block text-2xl font-extrabold text-[#E8B735] tabular-nums">26+</span>
                   <span className="text-[11px] text-slate-300 uppercase tracking-wide">Years Field Exp</span>
                 </div>
-                <div className="bg-black/25 rounded-xl p-3 border border-white/10">
-                  <span className="block text-2xl font-extrabold text-white">4+</span>
+                <div className="bg-black/25 rounded-xl p-3.5 border border-white/10">
+                  <span className="block text-2xl font-extrabold text-white tabular-nums">4+</span>
                   <span className="text-[11px] text-slate-300 uppercase tracking-wide">Key Sectors</span>
                 </div>
               </div>
-
             </div>
 
-            {/* Quick Contact Box */}
-            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-between text-xs">
-              <div>
-                <span className="text-slate-500 block">Direct Email Inquiry:</span>
-                <span className="font-bold text-slate-800">{CONTACT_INFO.primaryEmail}</span>
+            {/* Right Short Executive Summary, Highlights & Actions inside Blue Block */}
+            <div className="lg:col-span-7 lg:pl-8 lg:border-l lg:border-white/15 space-y-5">
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider text-[11px]">
+                  <Briefcase className="w-3.5 h-3.5" />
+                  <span>26+ Years Construction P&amp;M &amp; Digital Leadership</span>
+                </div>
+                <p className="text-sm sm:text-base text-white/95 leading-relaxed font-medium">
+                  Senior Construction Plant &amp; Machinery (P&amp;M) specialist across National Highways, Metro Rail Viaducts, Major River Bridges &amp; Production Plants — uniting preventive maintenance (PMS/RCA) with SAP S/4HANA (RISE), Nway ERP, Power BI &amp; AI automation.
+                </p>
               </div>
-              <a
-                href={CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-lg bg-[#1267D3] text-white font-bold hover:bg-[#0e52aa] transition-colors"
-              >
-                WhatsApp Me
-              </a>
-            </div>
-          </div>
 
-          {/* Right Column: 80-120 Word Concise Description + Key Strengths */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            
-            {/* Executive Introduction Text in 100% English */}
-            <div className="prose prose-slate max-w-none text-slate-700 space-y-4 mb-6 text-base sm:text-lg">
-              <p className="leading-relaxed text-slate-800 font-medium">
-                I am Sanjib — a Construction Plant &amp; Machinery (P&amp;M) specialist with <strong className="text-slate-900 font-bold">26+ years of ground-level and executive field experience</strong> across National Highway Expressways, Metro Rail Viaducts, Major River Bridges, and Heavy Industrial Infrastructure packages.
-              </p>
-              
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                My mission is to eliminate chronic equipment downtime and minimize machine lifecycle costs by uniting hands-on mechanical troubleshooting mastery with modern digital tools including <strong className="text-slate-900 font-semibold">SAP PM, ERP Nway, Advanced Excel, Power BI visual dashboards, and AI automation</strong> for high-uptime infrastructure execution.
-              </p>
-            </div>
+              {/* Short Key Strengths Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-slate-100">
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Fleet Planning, Erection &amp; Commissioning</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>PMS, RCA, MTBF/MTTR &amp; Cost Control</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>SAP S/4HANA (RISE), SAP PM &amp; Nway ERP</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Power BI Dashboards &amp; AI Diagnostics</span>
+                </div>
+              </div>
 
-            {/* Key Strength List (Checklist items) */}
-            <div className="w-full mb-8">
-              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <HardHat className="w-4 h-4 text-[#1267D3]" />
-                <span>Core Competencies &amp; Strengths</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {ABOUT_HIGHLIGHTS.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2.5 p-3 rounded-xl bg-white hover:bg-blue-50/60 border border-slate-200 shadow-xs transition-colors"
+              {/* Action & Contact Row */}
+              <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-900 bg-[#E8B735] hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
                   >
-                    <div className="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    </div>
-                    <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                      {item}
-                    </span>
-                  </div>
-                ))}
+                    <span>View Experience</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  {onOpenCvModal && (
+                    <button
+                      type="button"
+                      onClick={onOpenCvModal}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <Award className="w-4 h-4 text-amber-300" />
+                      <span>Executive Profile</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 text-xs">
+                  <span className="text-blue-200 hidden sm:inline">{CONTACT_INFO.primaryEmail}</span>
+                  <a
+                    href={CONTACT_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold border border-white/20 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    WhatsApp Me
+                  </a>
+                </div>
               </div>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#1267D3] hover:bg-[#0e52aa] shadow-md transition-all"
-              >
-                <span>View Professional Experience</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              {onOpenCvModal && (
-                <button
-                  type="button"
-                  onClick={onOpenCvModal}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors shadow-xs cursor-pointer"
-                >
-                  <Award className="w-4 h-4 text-[#4B2E9B]" />
-                  <span>Download Executive Profile</span>
-                </button>
-              )}
-            </div>
-
           </div>
-
         </div>
 
       </div>
